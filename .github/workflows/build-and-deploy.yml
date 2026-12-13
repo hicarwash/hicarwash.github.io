@@ -1,0 +1,76 @@
+name: Build site and Android app
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: { group: deploy, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack project (first run only)
+        run: |
+          if [ -f bootstrap.tgz ]; then
+            tar xzf bootstrap.tgz
+            git rm -q bootstrap.tgz
+            git config user.name "github-actions"; git config user.email "actions@github.com"
+            git add -A && git commit -qm "Unpack Hi car wash project" && git push
+          fi
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+      - name: Build Firebase module
+        run: npm run build:fb
+      - name: App icons
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
+          for s in 192 512; do rsvg-convert -w $s -h $s web/app/icon.svg -o web/app/icon-$s.png; done
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: web }
+      - uses: actions/upload-artifact@v4
+        with: { name: web, path: web }
+  pages:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
+  android:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/download-artifact@v4
+        with: { name: web, path: web }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: android-actions/setup-android@v3
+      - run: npm install
+      - name: Create Android project
+        run: |
+          npx cap add android
+          sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
+          R=android/app/src/main/res
+          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do n=${d%%:*}; s=${d##*:}
+            for f in ic_launcher ic_launcher_round; do rsvg-convert -w $s -h $s web/app/icon.svg -o $R/mipmap-$n/$f.png; done
+            fs=$((s*108/48)); rsvg-convert -w $fs -h $fs web/app/icon.svg -o $R/mipmap-$n/ic_launcher_foreground.png; done
+          sed -i 's/#FFFFFF/#1747ff/I' $R/values/ic_launcher_background.xml
+          npx cap sync android
+      - name: Build APK
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk HiCarWash.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: Hi car wash ${{ github.run_number }}
+          make_latest: true
+          files: HiCarWash.apk
