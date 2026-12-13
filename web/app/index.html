@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hi car wash 앱</title>
+<meta name="claude:search" content="Mobile booking app for a mobile car wash brand. Users pick a subscription or one-time wash, enter their car, address, parking spot and time, then send the request and track their bookings. Cobalt blue and yellow phone-style interface with bottom tabs, in Korean, Russian and English.">
+<meta name="theme-color" content="#1747ff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f6fd,#060d24);--pane:light-dark(#fff,#0d1a42);--ink:light-dark(#0a1433,#eef3ff);--soft:light-dark(#5a6688,#a5b2d6);--blue:#1747ff;--sun:#ffd60a;--line:light-dark(#dfe6f4,#1f3270);--sky:light-dark(#e3efff,#13265c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR","Noto Sans",system-ui,sans-serif;word-break:keep-all}
+#app{max-width:520px;margin:0 auto;min-height:100dvh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--blue);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 18px 18px;display:flex;align-items:center;gap:10px}
+.top .t{font-weight:900;font-size:18px;flex:1}
+.lg{display:flex;background:#ffffff22;border-radius:999px;padding:3px}
+.lg button{border:0;background:none;color:#fff;font-size:12px;font-weight:700;padding:6px 9px;border-radius:999px;min-height:32px}
+.lg button[aria-pressed=true]{background:var(--sun);color:#0a1433}
+main{padding:16px}
+.pane{background:var(--pane);border-radius:20px;padding:18px;margin-bottom:14px}
+.pane h3{font-size:17px;margin-bottom:12px}
+.hero{background:var(--blue);color:#fff;border-radius:24px;padding:22px;position:relative;overflow:hidden}
+.hero h2{font-size:24px;font-weight:900;max-width:15ch}
+.hero p{opacity:.9;margin:8px 0 16px;font-size:14px;max-width:26ch}
+.hero svg{position:absolute;right:-20px;bottom:-6px;width:170px;opacity:.95}
+.b{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:0;border-radius:14px;font-weight:700;padding:0 18px;text-decoration:none;width:100%}
+.b.y{background:var(--sun);color:#0a1433}.b.p{background:var(--blue);color:#fff}.b.g{background:var(--sky);color:var(--ink)}
+.b.s{width:auto;min-height:40px;font-size:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.tile{background:var(--pane);border-radius:18px;padding:16px;border:0;text-align:start;display:grid;gap:4px;min-height:96px}
+.tile b{font-size:15px}.tile span{font-size:12px;color:var(--soft)}
+.opt{display:grid;gap:8px}
+.opt label{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:var(--bg);border:2px solid transparent;cursor:pointer;min-height:52px}
+.opt input{accent-color:var(--blue);width:20px;height:20px;margin:0;flex:none}
+.opt label:has(input:checked){border-color:var(--blue);background:var(--sky)}
+.opt small{display:block;color:var(--soft);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips label{padding:8px 14px;border-radius:999px;background:var(--bg);border:2px solid var(--line);font-size:14px;font-weight:500;cursor:pointer;min-height:40px;display:flex;align-items:center}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label:has(input:checked){background:var(--blue);color:#fff;border-color:var(--blue)}
+.f{display:grid;gap:5px;margin-bottom:12px;font-size:13px;font-weight:700;color:var(--soft)}
+.f input,.f select,.f textarea{font-size:16px;font-weight:400;color:var(--ink);padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);min-height:48px;width:100%}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--blue)}
+.note{font-size:12px;color:var(--soft);margin-top:8px}
+.bk{display:grid;gap:4px;padding:14px 0;border-bottom:1px solid var(--line)}
+.bk:last-child{border:0}
+.bk .r{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.st{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--sun);color:#0a1433;white-space:nowrap}
+.st.x{background:var(--line);color:var(--soft)}.st.ok{background:var(--blue);color:#fff}.st.go{background:#12b76a;color:#fff}
+.info{background:var(--sky);border-radius:10px;padding:8px 10px;font-size:13px;margin-top:4px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top));background:#0a1433;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;z-index:9;max-width:90vw;display:none}
+.bk small{color:var(--soft)}
+.empty{text-align:center;color:var(--soft);padding:26px 0}
+.saved{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.saved button{border:1px dashed var(--blue);background:none;border-radius:999px;padding:6px 12px;font-size:13px;color:var(--blue);min-height:36px}
+.ok{text-align:center}
+.ok .c{width:72px;height:72px;border-radius:50%;background:var(--sun);display:grid;place-items:center;margin:8px auto 14px}
+.sum{white-space:pre-wrap;text-align:start;background:var(--bg);border-radius:12px;padding:12px;font-size:14px;margin:12px 0}
+.row{display:flex;gap:8px;margin-top:8px}
+.list a{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;font-weight:500}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--pane);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs div{display:flex;max-width:520px;width:100%}
+.tabs a{flex:1;display:grid;justify-items:center;gap:2px;padding:10px 0;font-size:11px;font-weight:700;color:var(--soft);text-decoration:none;min-height:60px}
+.tabs a[aria-current=page]{color:var(--blue)}
+.tabs svg{width:24px;height:24px}
+</style>
+<div id="app">
+ <div class="top">
+  <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff"/><path d="M29 7c3 4.2 4.5 7 4.5 9a4.5 4.5 0 0 1-9 0c0-2 1.5-4.8 4.5-9z" fill="#ffd60a"/><text x="6" y="30" font-family="Noto Sans,Arial" font-weight="900" font-size="17" fill="#1747ff">Hi</text></svg>
+  <div class="t" id="title">Hi car wash</div>
+  <div class="lg" role="group" aria-label="Language"><button data-l="ko">KO</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+ </div>
+ <main id="view"></main>
+</div>
+<div id="toast" role="status"></div>
+<nav class="tabs" aria-label="tabs"><div id="tabs"></div></nav>
+
+<script src="firebase-config.js"></script>
+<script src="hicar-fb.js"></script>
+<script>
+{
+const PH1='01021968005',PH2='16441267';
+const L={
+ko:{st_new:"접수",st_confirmed:"예약 확정",st_progress:"세차 중",st_done:"세차 완료",st_cancel_req:"취소 요청",st_cancelled:"취소됨",sched:"확정 일정",priceL:"요금",adminNote:"안내",sending:"보내는 중…",netErr:"서버 연결에 실패했습니다. 문자로 보내 주세요.",okT2:"예약이 접수되었습니다",okP2:"상담원이 확인 후 일정과 요금을 확정해 드립니다. 진행 상황은 예약 내역에서 실시간으로 확인하세요.",upd:"예약 상태가 변경되었습니다",home:"홈",book:"예약",list:"예약 내역",my:"마이",heroT:"주차된 그 자리에서 깨끗하게",heroP:"부산 · 김해 · 양산 · 울산 · 창원 출장세차",bookNow:"세차 예약하기",
+svc:"서비스",sub:"정기 구독 세차",subD:"원하는 주기로 정기 방문",one:"원데이 출장세차",oneD:"원하는 날 1회 외부+실내",pre:"실내 케어 · 광택 코팅",preD:"실내 클리닝, 광택, 코팅",biz:"기업 · 제휴 세차",bizD:"법인 차량, 아파트 제휴",
+freq:"방문 주기",w1:"주 1회",w2:"주 2회",w3:"주 3회",m2:"월 2회",interior:"실내 청소 추가",
+car:"차량 정보",model:"차종 (예: 쏘나타, 그랜저)",plate:"차량 번호",size:"차량 크기",sz1:"경·소형",sz2:"중형",sz3:"대형",sz4:"SUV·승합",
+addr:"주소 · 주차 위치",city:"지역",detail:"상세 주소 (아파트, 동·호수)",park:"주차 위치 (예: B2 101동 앞)",
+when:"희망 일정",date:"날짜",time:"시간대",t1:"오전 (9-12시)",t2:"오후 (12-16시)",t3:"늦은 오후 (16-19시)",t4:"상관없음",
+me:"연락처",name:"이름",phone:"휴대폰 번호",memo:"요청 사항",send:"예약 요청 보내기",priceNote:"요금은 차종·지역·케어 항목 확인 후 상담으로 안내드립니다.",
+saved:"저장된 정보",req:"필수 항목을 입력해 주세요",okT:"예약 요청이 저장되었습니다",okP:"아래 버튼으로 문자를 보내 주시면 상담원이 일정과 요금을 확인해 연락드립니다.",sms:"문자로 보내기",call:"전화하기",
+none:"아직 예약이 없습니다",s_req:"접수",s_cx:"취소 요청",cancel:"취소 요청",again:"다시 예약",
+lang:"언어",contact:"고객센터",myCars:"내 차량",myAddr:"자주 쓰는 주소",del:"삭제",web:"웹사이트",area:"서비스 지역",areaV:"부산 · 김해 · 양산 · 울산 · 창원",
+notice:"알림",noticeV:"예약 확정과 세차 완료 소식은 문자로 알려 드립니다.",install:"홈 화면에 추가",
+q1:"정기 구독",q2:"원데이",q3:"실내 · 코팅",q4:"기업 문의",cities:["부산","김해","양산","울산","창원"],cxMsg:"예약 취소 요청"},
+ru:{st_new:"Принята",st_confirmed:"Подтверждена",st_progress:"Идёт мойка",st_done:"Готово",st_cancel_req:"Запрос отмены",st_cancelled:"Отменена",sched:"Подтверждённое время",priceL:"Цена",adminNote:"Комментарий",sending:"Отправляем…",netErr:"Не удалось связаться с сервером. Отправьте заявку по SMS.",okT2:"Заявка принята",okP2:"Менеджер проверит и подтвердит время и цену. Статус обновляется в «Моих записях» в реальном времени.",upd:"Статус записи изменился",home:"Главная",book:"Запись",list:"Мои записи",my:"Профиль",heroT:"Чистая машина прямо на парковке",heroP:"Выездная мойка: Пусан · Кимхэ · Янсан · Ульсан · Чханвон",bookNow:"Записаться на мойку",
+svc:"Услуга",sub:"Мойка по подписке",subD:"Регулярные выезды по графику",one:"Разовая выездная мойка",oneD:"Один раз: кузов + салон",pre:"Салон · полировка",preD:"Химчистка, полировка, покрытие",biz:"Для компаний",bizD:"Автопарки, жилые комплексы",
+freq:"Как часто",w1:"1 раз в неделю",w2:"2 раза в неделю",w3:"3 раза в неделю",m2:"2 раза в месяц",interior:"Добавить уборку салона",
+car:"Автомобиль",model:"Модель (напр. Sonata, Grandeur)",plate:"Госномер",size:"Размер",sz1:"Малый",sz2:"Средний",sz3:"Большой",sz4:"SUV · минивэн",
+addr:"Адрес · парковка",city:"Город",detail:"Адрес (ЖК, дом, квартира)",park:"Где стоит машина (напр. B2 у дома 101)",
+when:"Желаемое время",date:"Дата",time:"Время",t1:"Утро (9–12)",t2:"День (12–16)",t3:"Вечер (16–19)",t4:"Любое",
+me:"Контакты",name:"Имя",phone:"Телефон",memo:"Пожелания",send:"Отправить заявку",priceNote:"Цену сообщим после консультации — она зависит от модели, района и услуг.",
+saved:"Сохранённое",req:"Заполните обязательные поля",okT:"Заявка сохранена",okP:"Отправьте SMS кнопкой ниже — менеджер подтвердит время и цену.",sms:"Отправить SMS",call:"Позвонить",
+none:"Записей пока нет",s_req:"Принята",s_cx:"Запрос отмены",cancel:"Отменить",again:"Повторить",
+lang:"Язык",contact:"Служба поддержки",myCars:"Мои авто",myAddr:"Мои адреса",del:"Удалить",web:"Сайт",area:"Районы",areaV:"Пусан · Кимхэ · Янсан · Ульсан · Чханвон",
+notice:"Уведомления",noticeV:"О подтверждении записи и окончании мойки сообщаем по SMS.",install:"Добавить на главный экран",
+q1:"Подписка",q2:"Разовая",q3:"Салон",q4:"Компаниям",cities:["Пусан","Кимхэ","Янсан","Ульсан","Чханвон"],cxMsg:"Запрос на отмену записи"},
+en:{st_new:"Received",st_confirmed:"Confirmed",st_progress:"Washing now",st_done:"Done",st_cancel_req:"Cancel requested",st_cancelled:"Cancelled",sched:"Confirmed time",priceL:"Price",adminNote:"Note",sending:"Sending…",netErr:"Could not reach the server. Please send by SMS.",okT2:"Booking received",okP2:"Our team will confirm time and price. Track live status in Bookings.",upd:"Your booking status changed",home:"Home",book:"Book",list:"Bookings",my:"My",heroT:"A clean car, right where it's parked",heroP:"Mobile wash in Busan · Gimhae · Yangsan · Ulsan · Changwon",bookNow:"Book a wash",
+svc:"Service",sub:"Subscription wash",subD:"Regular visits on your schedule",one:"One-day mobile wash",oneD:"One visit, exterior + interior",pre:"Interior · polish & coating",preD:"Interior cleaning, polish, coating",biz:"Corporate & partners",bizD:"Fleets, apartment partnerships",
+freq:"Frequency",w1:"Once a week",w2:"Twice a week",w3:"3 times a week",m2:"Twice a month",interior:"Add interior cleaning",
+car:"Your car",model:"Model (e.g. Sonata, Grandeur)",plate:"Plate number",size:"Size",sz1:"Compact",sz2:"Mid-size",sz3:"Full-size",sz4:"SUV · van",
+addr:"Address · parking",city:"City",detail:"Address (complex, building, unit)",park:"Parking spot (e.g. B2 near bldg 101)",
+when:"Preferred time",date:"Date",time:"Time",t1:"Morning (9–12)",t2:"Afternoon (12–16)",t3:"Evening (16–19)",t4:"Any time",
+me:"Contact",name:"Name",phone:"Mobile number",memo:"Requests",send:"Send booking request",priceNote:"We quote the price after a consultation, based on vehicle, area and services.",
+saved:"Saved",req:"Please fill in the required fields",okT:"Booking request saved",okP:"Send it by SMS below and our team will confirm time and price.",sms:"Send SMS",call:"Call",
+none:"No bookings yet",s_req:"Received",s_cx:"Cancel requested",cancel:"Cancel",again:"Book again",
+lang:"Language",contact:"Customer center",myCars:"My cars",myAddr:"My addresses",del:"Delete",web:"Website",area:"Service area",areaV:"Busan · Gimhae · Yangsan · Ulsan · Changwon",
+notice:"Notifications",noticeV:"We confirm bookings and finished washes by SMS.",install:"Add to home screen",
+q1:"Subscription",q2:"One-day",q3:"Interior",q4:"Business",cities:["Busan","Gimhae","Yangsan","Ulsan","Changwon"],cxMsg:"Booking cancel request"}};
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem('hicar_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('hicar_'+k,JSON.stringify(v))}catch(e){}}};
+let lang=ls.get('lang2',null)||(()=>{try{return localStorage.getItem('hicar_lang')}catch(e){return null}})()||'ko';if(!L[lang])lang='ko';
+const T=k=>L[lang][k]??L.ko[k];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const view=document.getElementById('view');
+let draft={svc:'sub',freq:'w1'};let last=null;
+const ICON={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',book:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',list:'<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',my:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'};
+function tabs(cur){document.getElementById('tabs').innerHTML=['home','book','list','my'].map(k=>`<a href="#${k}" ${k===cur?'aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${ICON[k]}</svg>${T(k)}</a>`).join('')}
+const svcName=b=>T(b.svc)+(b.svc==='sub'?' · '+T(b.freq):'');
+const today=()=>{const d=new Date();d.setDate(d.getDate()+1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+function home(){
+ view.innerHTML=`<div class="hero"><h2>${T('heroT')}</h2><p>${T('heroP')}</p><a class="b y" href="#book" style="width:auto;display:inline-flex">${T('bookNow')}</a>
+ <svg viewBox="0 0 200 110" aria-hidden="true"><path d="M10 80c0-10 7-16 18-18l24-5 20-20c5-4 10-7 17-7h44c8 0 14 3 18 9l15 18 18 4c10 2 16 9 16 18v8c0 3-3 6-6 6H16c-3 0-6-3-6-6z" fill="#fff"/><path d="M88 43c3-3 7-5 12-5h20v22H70zM126 38h13c6 0 10 2 14 6l13 16h-40z" fill="#bcd0ff"/><circle cx="50" cy="94" r="15" fill="#0a1433"/><circle cx="50" cy="94" r="6" fill="#dfe6f7"/><circle cx="160" cy="94" r="15" fill="#0a1433"/><circle cx="160" cy="94" r="6" fill="#dfe6f7"/><circle cx="30" cy="50" r="7" fill="#fff"/><circle cx="44" cy="40" r="4" fill="#fff"/></svg></div>
+ <div class="grid2" style="margin-top:14px">${[['sub','q1','subD'],['one','q2','oneD'],['pre','q3','preD'],['biz','q4','bizD']].map(([s,q,d])=>`<button class="tile" data-go="${s}"><b>${T(q)}</b><span>${T(d)}</span></button>`).join('')}</div>
+ <div class="pane" style="margin-top:14px"><h3>${T('contact')}</h3><div class="row"><a class="b p" href="tel:${PH2}">1644-1267</a><a class="b g" href="sms:${PH1}">010-2196-8005</a></div><p class="note">${T('area')}: ${T('areaV')}</p></div>`;
+ view.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{draft.svc=b.dataset.go;location.hash='book'});
+}
+function radio(name,items,cur){return items.map(([v,t,d])=>`<label><input type="radio" name="${name}" value="${v}" ${v===cur?'checked':''}><span><b>${T(t)}</b>${d?`<small>${T(d)}</small>`:''}</span></label>`).join('')}
+function chip(name,items,cur){return items.map(v=>`<label><input type="radio" name="${name}" value="${v}" ${v===cur?'checked':''}>${T(v)}</label>`).join('')}
+function book(){
+ const cars=ls.get('cars',[]),addrs=ls.get('addrs',[]),me=ls.get('me',{});
+ const d=Object.assign({size:'sz2',time:'t1',city:0,date:today()},me,draft);
+ view.innerHTML=`<form id="bf" novalidate>
+ <div class="pane"><h3>${T('svc')}</h3><div class="opt">${radio('svc',[['sub','sub','subD'],['one','one','oneD'],['pre','pre','preD'],['biz','biz','bizD']],d.svc)}</div>
+  <div id="fq" ${d.svc==='sub'?'':'hidden'}><p class="f" style="margin:14px 0 0">${T('freq')}</p><div class="chips">${chip('freq',['w1','w2','w3','m2'],d.freq)}</div></div>
+  <label class="chk"><input type="checkbox" id="int" ${d.int?'checked':''}>${T('interior')}</label></div>
+ <div class="pane"><h3>${T('car')}</h3>${cars.length?`<div class="saved">${cars.map((c,i)=>`<button type="button" data-car="${i}">${esc(c.model)} ${esc(c.plate)}</button>`).join('')}</div>`:''}
+  <label class="f">${T('model')} *<input id="model" required value="${esc(d.model)}"></label>
+  <label class="f">${T('plate')}<input id="plate" value="${esc(d.plate)}"></label>
+  <p class="f" style="margin:0">${T('size')}</p><div class="chips">${chip('size',['sz1','sz2','sz3','sz4'],d.size)}</div></div>
+ <div class="pane"><h3>${T('addr')}</h3>${addrs.length?`<div class="saved">${addrs.map((a,i)=>`<button type="button" data-ad="${i}">${esc(T('cities')[a.city])} ${esc(a.detail)}</button>`).join('')}</div>`:''}
+  <label class="f">${T('city')} *<select id="city">${T('cities').map((c,i)=>`<option value="${i}" ${+d.city===i?'selected':''}>${c}</option>`).join('')}</select></label>
+  <label class="f">${T('detail')} *<input id="detail" required value="${esc(d.detail)}"></label>
+  <label class="f">${T('park')}<input id="park" value="${esc(d.park)}"></label></div>
+ <div class="pane"><h3>${T('when')}</h3><label class="f">${T('date')} *<input type="date" id="date" required value="${esc(d.date)}" min="${today()}"></label>
+  <p class="f" style="margin:0">${T('time')}</p><div class="chips">${chip('time',['t1','t2','t3','t4'],d.time)}</div></div>
+ <div class="pane"><h3>${T('me')}</h3><label class="f">${T('name')} *<input id="name" required autocomplete="name" value="${esc(d.name)}"></label>
+  <label class="f">${T('phone')} *<input id="phone" required type="tel" autocomplete="tel" value="${esc(d.phone)}"></label>
+  <label class="f">${T('memo')}<textarea id="memo" rows="3">${esc(d.memo)}</textarea></label>
+  <p class="note">${T('priceNote')}</p><p class="note" id="err" style="color:#e5484d;font-weight:700" hidden>${T('req')}</p>
+  <button class="b y" type="submit">${T('send')}</button></div></form>`;
+ const f=document.getElementById('bf'),$=id=>document.getElementById(id);
+ const grab=()=>{const g=n=>f.querySelector(`input[name=${n}]:checked`)?.value;Object.assign(draft,{svc:g('svc'),freq:g('freq'),size:g('size'),time:g('time'),int:$('int').checked,model:$('model').value.trim(),plate:$('plate').value.trim(),city:+$('city').value,detail:$('detail').value.trim(),park:$('park').value.trim(),date:$('date').value,name:$('name').value.trim(),phone:$('phone').value.trim(),memo:$('memo').value.trim()})};
+ f.addEventListener('change',e=>{grab();if(e.target.name==='svc')$('fq').hidden=draft.svc!=='sub'});
+ f.addEventListener('input',grab);
+ f.querySelectorAll('[data-car]').forEach(b=>b.onclick=()=>{const c=cars[b.dataset.car];grab();Object.assign(draft,c);book()});
+ f.querySelectorAll('[data-ad]').forEach(b=>b.onclick=()=>{const a=addrs[b.dataset.ad];grab();Object.assign(draft,a);book()});
+ f.addEventListener('submit',async e=>{e.preventDefault();grab();
+  if(!draft.model||!draft.detail||!draft.date||!draft.name||!draft.phone){$('err').hidden=false;$('err').scrollIntoView({block:'center'});return}
+  const b={...draft,id:Date.now(),status:'req',created:new Date().toLocaleString()};
+  const all=ls.get('bookings',[]);all.unshift(b);ls.set('bookings',all);
+  const cs=cars.filter(c=>c.model!==b.model||c.plate!==b.plate);cs.unshift({model:b.model,plate:b.plate,size:b.size});ls.set('cars',cs.slice(0,5));
+  const as=addrs.filter(a=>a.detail!==b.detail||a.city!==b.city);as.unshift({city:b.city,detail:b.detail,park:b.park});ls.set('addrs',as.slice(0,5));
+  ls.set('me',{name:b.name,phone:b.phone});
+  draft={svc:'sub',freq:'w1'};
+  if(HB.on){const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent=T('sending');
+   try{b.lang=lang;b.pushToken=ls.get('push',null);b.cloudId=await Promise.race([HB.submit(b),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),15000))]);b.cloud=true}
+   catch(err){console.warn(err);b.cloudErr=true}}
+  all[0]=b;ls.set('bookings',all);
+  last=b;location.hash='done';
+ });
+}
+function text(b){return `[Hi car wash ${T('book')}]
+${svcName(b)}${b.int?' + '+T('interior'):''}
+${T('car')}: ${b.model} ${b.plate||''} (${T(b.size)})
+${T('addr')}: ${T('cities')[b.city]} ${b.detail}${b.park?' / '+b.park:''}
+${T('when')}: ${b.date} ${T(b.time)}
+${b.name} ${b.phone}${b.memo?'\n'+b.memo:''}`}
+function done(){
+ const b=last||ls.get('bookings',[])[0];if(!b){location.hash='home';return}
+ view.innerHTML=`<div class="pane ok"><div class="c"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0a1433" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div>
+ <h2>${T(b.cloud?'okT2':'okT')}</h2><p class="note" style="font-size:14px${b.cloudErr?';color:#e5484d;font-weight:700':''}">${T(b.cloud?'okP2':b.cloudErr?'netErr':'okP')}</p><div class="sum">${esc(text(b))}</div>
+ <a class="b ${b.cloud?'g':'y'}" href="sms:${PH1}?body=${encodeURIComponent(text(b))}">${T('sms')} · 010-2196-8005</a>
+ <div class="row"><a class="b g" href="tel:${PH2}">${T('call')} 1644-1267</a><a class="b g" href="#list">${T('list')}</a></div></div>`;
+}
+const STC={new:'',confirmed:'ok',progress:'go',done:'ok',cancel_req:'x',cancelled:'x'};
+function stOf(b){if(b.status==='cx')return['st_cancel_req','x'];if(b.status==='req')return['s_req',''];return['st_'+b.status,STC[b.status]??'']}
+let cloud=null,prevSt={};
+function list(){
+ const loc=ls.get('bookings',[]);const all=cloud?[...cloud,...loc.filter(b=>!b.cloud)]:loc;
+ view.innerHTML=`<div class="pane"><h3>${T('list')}</h3>${all.length?all.map(b=>`<div class="bk"><div class="r"><b>${esc(svcName(b))}</b><span class="st ${stOf(b)[1]}">${T(stOf(b)[0])}</span></div>
+ <small>${esc(b.date)} · ${T(b.time)} · ${esc(T('cities')[b.city])} ${esc(b.detail)}</small><small>${esc(b.model)} ${esc(b.plate)}</small>${b.schedule?`<div class="info"><b>${T('sched')}:</b> ${esc(b.schedule)}</div>`:''}${b.price?`<div class="info"><b>${T('priceL')}:</b> ${esc(b.price)}</div>`:''}${b.adminNote?`<div class="info"><b>${T('adminNote')}:</b> ${esc(b.adminNote)}</div>`:''}
+ <div class="row">${!['cx','cancel_req','cancelled','done','progress'].includes(b.status)?`<button class="b g s" data-cx="${b.id}">${T('cancel')}</button>`:''}<button class="b g s" data-re="${b.id}">${T('again')}</button></div></div>`).join(''):`<p class="empty">${T('none')}</p><a class="b y" href="#book">${T('bookNow')}</a>`}</div>`;
+ view.querySelectorAll('[data-cx]').forEach(x=>x.onclick=()=>{const cb=cloud&&cloud.find(b=>b.id==x.dataset.cx);if(cb){HB.requestCancel(cb.id).catch(err=>toast(T('netErr')));return}const a=ls.get('bookings',[]);const b=a.find(b=>b.id==x.dataset.cx);b.status='cx';ls.set('bookings',a);location.href=`sms:${PH1}?body=`+encodeURIComponent(`[Hi car wash] ${T('cxMsg')}\n${svcName(b)} · ${b.date}\n${b.name} ${b.phone}`);list()});
+ view.querySelectorAll('[data-re]').forEach(x=>x.onclick=()=>{const b=all.find(b=>b.id==x.dataset.re);const{id,status,created,date,createdAt,updatedAt,uid,schedule,price,adminNote,cloud:_c,cloudId,cloudErr,...rest}=b;draft=rest;location.hash='book'});
+}
+function my(){
+ const cars=ls.get('cars',[]),addrs=ls.get('addrs',[]);
+ view.innerHTML=`<div class="pane"><h3>${T('myCars')}</h3>${cars.length?cars.map((c,i)=>`<div class="bk"><div class="r"><span>${esc(c.model)} ${esc(c.plate)}</span><button class="b g s" data-dc="${i}">${T('del')}</button></div></div>`).join(''):`<p class="note">—</p>`}</div>
+ <div class="pane"><h3>${T('myAddr')}</h3>${addrs.length?addrs.map((a,i)=>`<div class="bk"><div class="r"><span>${esc(T('cities')[a.city])} ${esc(a.detail)}</span><button class="b g s" data-da="${i}">${T('del')}</button></div></div>`).join(''):`<p class="note">—</p>`}</div>
+ <div class="pane list"><h3>${T('contact')}</h3><a href="tel:${PH2}"><span>1644-1267</span><span>›</span></a><a href="tel:${PH1}"><span>010-2196-8005</span><span>›</span></a>${window.Capacitor?"":`<a href="../"><span>${T("web")}</span><span>›</span></a>`}
+ <p class="note">${T('notice')}: ${T('noticeV')}</p><p class="note">${T('area')}: ${T('areaV')}</p>${inst?`<button class="b p" id="ins" style="margin-top:10px">${T('install')}</button>`:''}</div>`;
+ view.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{cars.splice(b.dataset.dc,1);ls.set('cars',cars);my()});
+ view.querySelectorAll('[data-da]').forEach(b=>b.onclick=()=>{addrs.splice(b.dataset.da,1);ls.set('addrs',addrs);my()});
+ const ib=document.getElementById('ins');if(ib)ib.onclick=async()=>{inst.prompt();await inst.userChoice;inst=null;my()};
+}
+let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e});
+const R={home,book,list,my,done};
+function route(){const h=location.hash.slice(1)||'home';const r=R[h]?h:'home';R[r]();tabs(r==='done'?'book':r);document.querySelectorAll('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));document.documentElement.lang=lang;scrollTo(0,0)}
+document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>{if(location.hash==='#book'){const f=document.getElementById('bf');if(f)f.dispatchEvent(new Event('input'))}lang=b.dataset.l;ls.set('lang2',lang);try{localStorage.setItem('hicar_lang',lang)}catch(e){}route()});
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',4000)}
+addEventListener('hashchange',route);route();
+if(HB.on){
+ HB.watchMine(arr=>{
+  arr.forEach(b=>{const p=prevSt[b.id];if(p&&p!==b.status){const m=T('upd')+': '+T('st_'+b.status);toast(m);try{if(window.Notification&&Notification.permission==='granted')new Notification('Hi car wash',{body:m,icon:'icon-192.png'})}catch(e){}}prevSt[b.id]=b.status});
+  cloud=arr;if(location.hash==='#list')list();
+ },err=>console.warn(err)).catch(err=>console.warn(err));
+ try{if(window.Notification&&Notification.permission==='default'&&!window.Capacitor)addEventListener('click',()=>Notification.requestPermission().catch(()=>{}),{once:true})}catch(e){}
+}
+const PN=window.Capacitor?.Plugins?.PushNotifications;
+if(window.HICAR_PUSH&&PN){(async()=>{try{
+ PN.addListener('registration',t=>ls.set('push',t.value));
+ PN.addListener('pushNotificationReceived',n=>toast(n.body||n.title||''));
+ PN.addListener('pushNotificationActionPerformed',()=>{location.hash='list'});
+ let p=await PN.checkPermissions();if(p.receive==='prompt')p=await PN.requestPermissions();
+ if(p.receive==='granted')await PN.register();
+}catch(e){console.warn(e)}})()}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>

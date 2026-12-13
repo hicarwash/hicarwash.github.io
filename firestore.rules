@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function str(v, max) { return v is string && v.size() <= max; }
+    function validNew(d) {
+      return d.keys().hasOnly(['uid','status','createdAt','svc','freq','int','model','plate','size','city',
+                               'detail','park','date','time','name','phone','memo','lang','pushToken'])
+        && d.uid == request.auth.uid
+        && d.status == 'new'
+        && d.createdAt == request.time
+        && d.svc in ['sub','one','pre','biz']
+        && str(d.model, 80) && str(d.detail, 200) && str(d.name, 60) && str(d.phone, 30) && str(d.date, 10)
+        && (!('memo' in d) || str(d.memo, 1000))
+        && (!('park' in d) || str(d.park, 200))
+        && (!('plate' in d) || str(d.plate, 20))
+        && (!('pushToken' in d) || str(d.pushToken, 500))
+        && d.city is int && d.city >= 0 && d.city <= 4;
+    }
+
+    match /bookings/{id} {
+      allow create: if signedIn() && validNew(request.resource.data);
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      // клиент может только запросить отмену своей заявки (пока она не в работе)
+      allow update: if isAdmin() || (
+        signedIn() && resource.data.uid == request.auth.uid
+        && resource.data.status in ['new','confirmed']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status == 'cancel_req');
+      allow delete: if isAdmin();
+    }
+
+    // список администраторов: документ admins/<UID>. Создаётся вручную в консоли.
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}

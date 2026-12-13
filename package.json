@@ -1,0 +1,20 @@
+{
+ "name": "hicar-carwash",
+ "version": "1.0.0",
+ "private": true,
+ "scripts": {
+  "sync": "cap sync android",
+  "open": "cap open android",
+  "build:fb": "esbuild src/backend.js --bundle --minify --format=iife --target=es2020 --outfile=web/app/hicar-fb.js"
+ },
+ "dependencies": {
+  "@capacitor/android": "^7.6.11",
+  "@capacitor/core": "^7.6.11",
+  "@capacitor/push-notifications": "^7.0.7",
+  "firebase": "^13.5.0"
+ },
+ "devDependencies": {
+  "@capacitor/cli": "^7.6.11",
+  "esbuild": "^0.28.2"
+ }
+}

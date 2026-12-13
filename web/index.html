@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>하이카출장세차 Hi car wash</title>
+<meta name="claude:search" content="Website for a mobile car wash brand that comes to the customer's parking spot. Visitors read about subscription and one-time washes, care methods and service areas, then call or send a booking request. Bright cobalt blue and sunny yellow landing page with a car illustration, switchable between Korean, Russian and English.">
+<meta name="description" content="하이카출장세차 — 부산·김해·양산·울산·창원 출장세차. 정기 구독 세차, 원데이 출장세차, 실내 케어, 기업 세차.">
+<meta name="theme-color" content="#1747ff">
+<link rel="manifest" href="app/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08122e);--ink:light-dark(#0a1433,#eef3ff);--soft:light-dark(#4a5578,#aab6d8);--blue:#1747ff;--sky:light-dark(#e3efff,#0f1f4d);--sun:#ffd60a;--line:light-dark(#d9e3f5,#1f3270);--card:light-dark(#f5f8ff,#0d1a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Noto Sans",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+h1,h2,h3{line-height:1.12;margin:0 0 .5em;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4.4vw,44px);font-weight:900}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn.y{background:var(--sun);color:#0a1433}.btn.b{background:var(--blue);color:#fff}.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+section{padding:88px 0}.lead{color:var(--soft);font-size:17px;max-width:62ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:18px;line-height:1.1}
+.logo small{display:block;font-size:12px;font-weight:500;color:var(--soft)}
+nav.menu{display:flex;gap:22px;margin-inline-start:auto;font-size:15px;font-weight:500}
+nav.menu a{text-decoration:none}nav.menu a:hover{color:var(--blue)}
+.lang{display:flex;background:var(--card);border-radius:999px;padding:3px;border:1px solid var(--line)}
+.lang button{border:0;background:none;font:inherit;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;color:var(--soft);cursor:pointer;min-height:34px}
+.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
+header .btn{min-height:42px;padding:0 18px;font-size:14px}
+@media(max-width:980px){nav.menu{display:none}.lang{margin-inline-start:auto}}
+@media(max-width:560px){header .btn{display:none}.logo small{display:none}}
+</style>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="Hi car wash">
+   <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1747ff"/><path d="M29 7c3 4.2 4.5 7 4.5 9a4.5 4.5 0 0 1-9 0c0-2 1.5-4.8 4.5-9z" fill="#ffd60a"/><text x="6" y="30" font-family="Noto Sans,Arial" font-weight="900" font-size="17" fill="#fff">Hi</text></svg>
+   <span>하이카출장세차<small>Hi car wash</small></span>
+  </a>
+  <nav class="menu" aria-label="menu">
+   <a href="#why" data-t="nWhy">하이카 소개</a><a href="#services" data-t="nSvc">세차 서비스</a><a href="#care" data-t="nCare">케어 방식</a><a href="#area" data-t="nArea">서비스 지역</a><a href="#faq" data-t="nFaq">자주 묻는 질문</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+   <button data-l="ko" aria-pressed="true">KO</button><button data-l="ru" aria-pressed="false">RU</button><button data-l="en" aria-pressed="false">EN</button>
+  </div>
+  <a class="btn b" href="app/" data-t="nApp">앱으로 예약</a>
+ </div>
+</header>
+
+<style>
+.hero{background:var(--blue);color:#fff;padding:56px 0 0;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(36px,5.6vw,60px);font-weight:900;line-height:1.08}
+.hero p{font-size:18px;opacity:.92;max-width:34ch}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+.hero .tel{display:flex;gap:22px;flex-wrap:wrap;font-weight:700;padding-bottom:48px}
+.hero .tel a{text-decoration:none;display:flex;flex-direction:column;font-size:22px}
+.hero .tel span{font-size:13px;font-weight:500;opacity:.8}
+.hero svg.art{width:100%;height:auto;display:block;align-self:end}
+.bub{animation:fl 6s ease-in-out infinite}.bub:nth-child(2n){animation-duration:8s}
+@keyframes fl{50%{transform:translateY(-14px)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .tel{padding-bottom:8px}}
+</style>
+<section class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <h1 data-t="hT">세차장에 가지 마세요.<br>세차가 찾아갑니다.</h1>
+   <p data-t="hP">주차된 그 자리에서 외부·실내·휠까지. 부산·김해·양산·울산·창원 어디든 하이카가 출장 세차해 드립니다.</p>
+   <div class="cta">
+    <a class="btn y" href="app/" data-t="hB1">앱으로 예약하기</a>
+    <a class="btn o" href="tel:01021968005" data-t="hB2">전화 상담</a>
+   </div>
+   <div class="tel">
+    <a href="tel:16441267"><span data-t="tRep">대표번호</span>1644-1267</a>
+    <a href="tel:01021968005"><span data-t="tMob">상담 · 문자</span>010-2196-8005</a>
+   </div>
+  </div>
+  <svg class="art" viewBox="0 0 640 460" role="img" aria-label="출장세차 일러스트">
+   <circle cx="520" cy="90" r="54" fill="#ffd60a"/>
+   <rect x="0" y="380" width="640" height="80" fill="#0f34c9"/>
+   <path d="M0 380h640" stroke="#5f7dff" stroke-width="4" stroke-dasharray="40 26"/>
+   <g>
+    <path d="M70 330c0-30 20-48 52-54l70-14 60-58c14-13 30-20 50-20h130c22 0 40 9 54 26l44 52 54 12c30 7 46 26 46 52v24c0 10-8 18-18 18H88c-10 0-18-8-18-18z" fill="#fff"/>
+    <path d="M262 214c10-10 22-14 36-14h58v66H206zM372 200h40c16 0 30 6 40 18l38 48H372z" fill="#bcd0ff"/>
+    <path d="M372 200v150" stroke="#d9e3ff" stroke-width="4"/>
+    <rect x="410" y="290" width="30" height="7" rx="3" fill="#c7d3f5"/><rect x="290" y="290" width="30" height="7" rx="3" fill="#c7d3f5"/>
+    <path d="M560 300h30" stroke="#ffd60a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M78 310h24" stroke="#ff5a5a" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="170" cy="362" r="44" fill="#0a1433"/><circle cx="170" cy="362" r="20" fill="#dfe6f7"/><circle cx="170" cy="362" r="7" fill="#0a1433"/>
+    <circle cx="500" cy="362" r="44" fill="#0a1433"/><circle cx="500" cy="362" r="20" fill="#dfe6f7"/><circle cx="500" cy="362" r="7" fill="#0a1433"/>
+    <path d="M120 300c30-8 60-8 90 0" stroke="#e3ebff" stroke-width="6" fill="none" stroke-linecap="round"/>
+   </g>
+   <g fill="#fff" opacity=".9">
+    <circle class="bub" cx="140" cy="250" r="16"/><circle class="bub" cx="170" cy="230" r="10"/><circle class="bub" cx="112" cy="226" r="8"/>
+    <circle class="bub" cx="300" cy="150" r="12"/><circle class="bub" cx="330" cy="128" r="7"/><circle class="bub" cx="600" cy="230" r="11"/>
+   </g>
+   <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85">
+    <path d="M300 70l-8 30M330 64l-4 34M360 72l2 30"/>
+   </g>
+   <g transform="translate(200 20)">
+    <rect x="0" y="0" width="150" height="40" rx="20" fill="#ffd60a"/>
+    <text x="75" y="26" text-anchor="middle" font-family="Noto Sans,Arial" font-weight="900" font-size="17" fill="#0a1433">Hi car wash</text>
+   </g>
+  </svg>
+ </div>
+</section>
+
+<style>
+.why{background:var(--bg)}
+.why .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.why .it{padding:26px;border-radius:22px;background:var(--card)}
+.why .it b{display:block;font-size:20px;margin:14px 0 6px}
+.why .it p{margin:0;color:var(--soft);font-size:15px}
+.ico{width:52px;height:52px;border-radius:16px;background:var(--blue);display:grid;place-items:center}
+@media(max-width:900px){.why .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.why .grid{grid-template-columns:1fr}}
+</style>
+<section class="why" id="why">
+ <div class="wrap">
+  <h2 data-t="wT">기다릴 필요 없는 세차</h2>
+  <p class="lead" data-t="wP">출근하거나 쉬는 동안, 하이카 전문 세차원이 고객님 차가 주차된 곳으로 찾아가 외부와 실내를 꼼꼼하게 관리합니다.</p>
+  <div class="grid">
+   <div class="it"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><b data-t="w1">주차장으로 방문</b><p data-t="w1p">아파트, 회사, 집 앞 — 차가 있는 곳에서 세차합니다.</p></div>
+   <div class="it"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><b data-t="w2">시간 절약</b><p data-t="w2p">세차장 이동과 대기 시간이 없습니다. 원하는 날짜만 정하세요.</p></div>
+   <div class="it"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg></div><b data-t="w3">물 절약 · 친환경</b><p data-t="w3p">차량 크기에 맞는 최소한의 물과 친환경 약제를 사용합니다.</p></div>
+   <div class="it"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg></div><b data-t="w4">앱으로 간편 예약</b><p data-t="w4p">예약, 진행 상황, 세차 이력을 앱에서 한 번에 확인하세요.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.svc{background:var(--sky)}
+.svc .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+.card{background:var(--bg);border-radius:26px;padding:30px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:24px;font-weight:900;margin:0}
+.card .tag{align-self:flex-start;font-size:13px;font-weight:700;background:var(--sun);color:#0a1433;border-radius:999px;padding:4px 12px}
+.card ul{margin:4px 0 0;padding-inline-start:20px;color:var(--soft)}
+.card .more{margin-top:auto;padding-top:12px;font-weight:700;color:var(--blue);text-decoration:none}
+.card.main{background:var(--blue);color:#fff}.card.main ul{color:#dfe7ff}.card.main .more{color:var(--sun)}
+.price{margin-top:26px;font-size:15px;color:var(--soft)}
+@media(max-width:760px){.svc .grid{grid-template-columns:1fr}}
+</style>
+<section class="svc" id="services">
+ <div class="wrap">
+  <h2 data-t="sT">하이카 세차 서비스</h2>
+  <p class="lead" data-t="sP">생활 패턴에 맞춰 정기적으로, 또는 필요할 때 한 번. 차종과 상태에 맞게 관리합니다.</p>
+  <div class="grid">
+   <div class="card main"><span class="tag" data-t="s1t">추천</span><h3 data-t="s1">정기 구독 세차</h3><ul><li data-t="s1a">주 1회 · 주 2회 · 주 3회 · 월 2회 선택</li><li data-t="s1b">지정 주차 위치에서 외부 세차</li><li data-t="s1c">실내 청소 추가 가능</li><li data-t="s1d">아파트 단지 정기 방문</li></ul><a class="more" href="app/#book" data-t="more">예약하기 →</a></div>
+   <div class="card"><span class="tag" data-t="s2t">1회</span><h3 data-t="s2">원데이 출장세차</h3><ul><li data-t="s2a">원하는 날짜에 1회 방문</li><li data-t="s2b">외부 + 실내 세차</li><li data-t="s2c">차종·오염 상태에 맞춘 상담 후 진행</li></ul><a class="more" href="app/#book" data-t="more">예약하기 →</a></div>
+   <div class="card"><span class="tag" data-t="s3t">프리미엄</span><h3 data-t="s3">실내 케어 · 광택 코팅</h3><ul><li data-t="s3a">시트·매트·천장 실내 클리닝</li><li data-t="s3b">광택 및 유리막 코팅</li><li data-t="s3c">휠 철분 제거 · 타이어 드레싱</li></ul><a class="more" href="app/#book" data-t="more">예약하기 →</a></div>
+   <div class="card"><span class="tag" data-t="s4t">B2B</span><h3 data-t="s4">기업 · 제휴 세차</h3><ul><li data-t="s4a">법인 차량 · 렌터카 정기 관리</li><li data-t="s4b">아파트 · 시설 제휴</li><li data-t="s4c">사업 협력 제안</li></ul><a class="more" href="#contact" data-t="more2">문의하기 →</a></div>
+  </div>
+  <p class="price" data-t="price">요금은 서비스 지역, 차종, 케어 항목을 확인한 뒤 상담을 통해 안내해 드립니다.</p>
+ </div>
+</section>
+
+<style>
+.care .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:40px;border-top:2px solid var(--ink)}
+.care .c{padding:28px 24px 8px 0}
+.care .c + .c{padding-inline-start:24px;border-inline-start:1px solid var(--line)}
+.care .n{font-size:56px;font-weight:900;color:var(--blue);line-height:1}
+.care h3{font-size:22px;margin:14px 0 8px}
+.care p{color:var(--soft);margin:0}
+@media(max-width:760px){.care .row{grid-template-columns:1fr}.care .c + .c{padding-inline-start:0;border-inline-start:0;border-top:1px solid var(--line)}}
+</style>
+<section class="care" id="care">
+ <div class="wrap">
+  <h2 data-t="cT">하이카 케어 방식</h2>
+  <p class="lead" data-t="cP">작은 디테일까지 — 휠, 타이어, 유리, 실내까지 놓치지 않습니다.</p>
+  <div class="row">
+   <div class="c"><div class="n">1</div><h3 data-t="c1">워터리스 외부 세차</h3><p data-t="c1p">차량 크기에 맞는 물만 사용해 도장면을 안전하게 세정하고, 주차장 바닥을 더럽히지 않습니다.</p></div>
+   <div class="c"><div class="n">2</div><h3 data-t="c2">휠 · 타이어 케어</h3><p data-t="c2p">휠의 철분과 브레이크 분진을 제거하고, 갈변된 타이어를 깨끗하게 관리합니다.</p></div>
+   <div class="c"><div class="n">3</div><h3 data-t="c3">친환경 실내 세정</h3><p data-t="c3p">인체에 순한 친환경 약제로 시트, 매트, 대시보드를 청소합니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.area{background:var(--ink);color:var(--bg)}
+.area .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.area .lead{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.cities{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.cities span{background:var(--sun);color:#0a1433;font-weight:900;font-size:20px;padding:10px 20px;border-radius:999px}
+.area svg{width:100%;height:auto}
+@media(max-width:860px){.area .wrap{grid-template-columns:1fr}}
+</style>
+<section class="area" id="area">
+ <div class="wrap">
+  <div>
+   <h2 data-t="aT">서비스 지역</h2>
+   <p class="lead" data-t="aP">부산을 중심으로 경남·울산 지역에 방문합니다. 상세 주소는 예약 시 확인해 드립니다.</p>
+   <div class="cities"><span data-t="ci1">부산</span><span data-t="ci2">김해</span><span data-t="ci3">양산</span><span data-t="ci4">울산</span><span data-t="ci5">창원</span></div>
+  </div>
+  <svg viewBox="0 0 420 340" role="img" aria-label="Busan Gimhae Yangsan Ulsan Changwon">
+   <path d="M30 230c40-20 60-60 110-70s70-60 120-70 90-40 130-20l10 60c-20 40-10 80-40 110s-80 40-120 60-110 30-170 10z" fill="#1747ff" opacity=".35"/>
+   <path d="M380 60c10 40-10 90-30 130s-40 70-80 100" stroke="#5f7dff" stroke-width="3" fill="none" stroke-dasharray="6 8"/>
+   <g font-family="Noto Sans KR,Noto Sans,sans-serif" font-weight="700" font-size="16" fill="currentColor">
+    <g id="m-ul"><circle cx="340" cy="110" r="12" fill="#ffd60a"/><text x="360" y="116" data-t="ci4">울산</text></g>
+    <g><circle cx="250" cy="175" r="12" fill="#ffd60a"/><text x="268" y="181" data-t="ci3">양산</text></g>
+    <g><circle cx="270" cy="255" r="18" fill="#ffd60a"/><text x="295" y="262" font-size="20" font-weight="900" data-t="ci1">부산</text></g>
+    <g><circle cx="180" cy="225" r="12" fill="#ffd60a"/><text x="120" y="210" data-t="ci2">김해</text></g>
+    <g><circle cx="95" cy="240" r="12" fill="#ffd60a"/><text x="40" y="275" data-t="ci5">창원</text></g>
+   </g>
+  </svg>
+ </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px;counter-reset:s}
+.steps div{background:var(--card);border-radius:22px;padding:26px;position:relative}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sun);color:#0a1433;font-weight:900;font-size:20px;margin-bottom:14px}
+.steps b{font-size:20px;display:block;margin-bottom:6px}.steps p{margin:0;color:var(--soft)}
+.app{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:80px;background:var(--blue);color:#fff;border-radius:32px;padding:44px;overflow:hidden}
+.app ul{padding-inline-start:20px;margin:16px 0 26px}
+.phone{justify-self:center;width:230px;border-radius:36px;background:#0a1433;padding:12px;box-shadow:0 30px 60px #0005}
+.phone .scr{background:#fff;border-radius:26px;color:#0a1433;padding:18px 14px;font-size:13px;display:grid;gap:10px}
+.phone .scr .h{font-weight:900;font-size:16px}.phone .pill{background:#e3efff;border-radius:12px;padding:10px}
+.phone .pill.on{background:#1747ff;color:#fff}.phone .go{background:#ffd60a;border-radius:12px;padding:12px;text-align:center;font-weight:900}
+@media(max-width:860px){.steps{grid-template-columns:1fr}.app{grid-template-columns:1fr;padding:28px}}
+</style>
+<section id="book">
+ <div class="wrap">
+  <h2 data-t="bT">예약은 3단계면 끝</h2>
+  <div class="steps">
+   <div><b data-t="b1">서비스 선택</b><p data-t="b1p">정기 구독, 원데이, 실내 케어 중 선택하세요.</p></div>
+   <div><b data-t="b2">차량 · 주소 · 일정 입력</b><p data-t="b2p">차종, 주차 위치, 원하는 날짜와 시간을 남겨 주세요.</p></div>
+   <div><b data-t="b3">상담 후 방문</b><p data-t="b3p">요금과 일정을 확인해 드리고, 세차 후 결과를 알려 드립니다.</p></div>
+  </div>
+  <div class="app">
+   <div>
+    <h2 data-t="apT">하이카 앱을 만나보세요</h2>
+    <ul>
+     <li data-t="ap1">정기 구독 · 원데이 세차 예약</li>
+     <li data-t="ap2">차량 정보와 자주 쓰는 주소 저장</li>
+     <li data-t="ap3">예약 현황과 세차 이력 확인</li>
+     <li data-t="ap4">주차 위치 · 요청 사항 전달</li>
+    </ul>
+    <a class="btn y" href="app/" data-t="apB">앱 열기 · 홈 화면에 추가</a>
+   </div>
+   <div class="phone" aria-hidden="true"><div class="scr">
+    <div class="h">Hi car wash</div>
+    <div class="pill on" data-t="ph1">정기 구독 · 주 1회</div>
+    <div class="pill" data-t="ph2">원데이 출장세차</div>
+    <div class="pill" data-t="ph3">실내 케어 · 코팅</div>
+    <div class="go" data-t="ph4">예약 요청</div>
+   </div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.faq{background:var(--sky)}
+.faq details{background:var(--bg);border-radius:18px;padding:0 22px;margin-top:12px}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;padding:20px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font-size:24px;color:var(--blue);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 20px;color:var(--soft)}
+.faq .wrap{max-width:860px}
+</style>
+<section class="faq" id="faq">
+ <div class="wrap">
+  <h2 data-t="fT">자주 묻는 질문</h2>
+  <details><summary data-t="f1">차를 맡기러 가야 하나요?</summary><p data-t="f1a">아니요. 예약하신 주소의 주차 위치로 세차원이 방문합니다. 차량 위치와 요청 사항만 남겨 주세요.</p></details>
+  <details><summary data-t="f2">세차할 때 제가 있어야 하나요?</summary><p data-t="f2a">외부 세차는 안 계셔도 됩니다. 실내 세차는 차량 문을 열어야 하므로 방법을 상담 때 정합니다.</p></details>
+  <details><summary data-t="f3">요금은 얼마인가요?</summary><p data-t="f3a">차종, 지역, 케어 항목에 따라 달라집니다. 전화나 문자로 상담하시면 정확히 안내해 드립니다.</p></details>
+  <details><summary data-t="f4">비 오는 날에는 어떻게 되나요?</summary><p data-t="f4a">기상 상황에 따라 일정을 조정하고 미리 연락드립니다.</p></details>
+  <details><summary data-t="f5">지하 주차장에서도 가능한가요?</summary><p data-t="f5a">네. 워터리스 방식이라 물이 거의 흐르지 않아 지하 주차장에서도 진행할 수 있습니다.</p></details>
+ </div>
+</section>
+
+<style>
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.nums a{display:block;text-decoration:none;font-size:clamp(28px,4vw,40px);font-weight:900;color:var(--blue);line-height:1.2;margin-top:14px}
+.nums small{display:block;font-size:14px;color:var(--soft);font-weight:500}
+form{background:var(--card);border-radius:26px;padding:28px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#msg{display:none;background:var(--bg);border:2px solid var(--blue);border-radius:14px;padding:14px;font-size:14px;white-space:pre-wrap}
+@media(max-width:860px){.contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="contact" id="contact">
+ <div class="wrap">
+  <div class="nums">
+   <h2 data-t="kT">상담 · 예약 문의</h2>
+   <p class="lead" data-t="kP">전화나 문자로 편하게 문의하세요. 기업·아파트 제휴도 환영합니다.</p>
+   <a href="tel:16441267"><small data-t="tRep">대표번호</small>1644-1267</a>
+   <a href="tel:01021968005"><small data-t="tMob">상담 · 문자</small>010-2196-8005</a>
+  </div>
+  <form id="f">
+   <div class="two">
+    <label><span data-t="fmN">이름</span><input id="fn" required autocomplete="name"></label>
+    <label><span data-t="fmP">연락처</span><input id="fp" required type="tel" autocomplete="tel"></label>
+   </div>
+   <div class="two">
+    <label><span data-t="fmC">지역</span><select id="fc"><option data-t="ci1">부산</option><option data-t="ci2">김해</option><option data-t="ci3">양산</option><option data-t="ci4">울산</option><option data-t="ci5">창원</option></select></label>
+    <label><span data-t="fmS">서비스</span><select id="fs"><option data-t="s1">정기 구독 세차</option><option data-t="s2">원데이 출장세차</option><option data-t="s3">실내 케어 · 광택 코팅</option><option data-t="s4">기업 · 제휴 세차</option></select></label>
+   </div>
+   <label><span data-t="fmM">차종 · 요청 사항</span><textarea id="fm" rows="3"></textarea></label>
+   <button class="btn b" type="submit" data-t="fmB">문자로 상담 신청</button>
+   <div id="msg"></div>
+  </form>
+ </div>
+</section>
+
+<style>
+footer{background:#0a1433;color:#c8d2ee;padding:44px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+footer b{color:#fff;font-size:18px}
+</style>
+<footer>
+ <div class="wrap">
+  <div><b>하이카출장세차 · Hi car wash</b><br><span data-t="ftA">서비스 지역: 부산 · 김해 · 양산 · 울산 · 창원</span></div>
+  <div>1644-1267 · 010-2196-8005<br>© 2026 Hi car wash</div>
+ </div>
+</footer>
+
+<script>
+{
+const D={
+ru:{nWhy:"О нас",nSvc:"Услуги",nCare:"Технология",nArea:"Районы",nFaq:"Вопросы",nApp:"Записаться в приложении",
+hT:"Не ездите на мойку.<br>Мойка приедет к вам.",hP:"Кузов, салон и диски — прямо там, где стоит машина. Hi car wash приезжает в Пусан, Кимхэ, Янсан, Ульсан и Чханвон.",hB1:"Записаться в приложении",hB2:"Позвонить",tRep:"Единый номер",tMob:"Консультация · SMS",
+wT:"Мойка без ожидания",wP:"Пока вы на работе или отдыхаете, мастер Hi car wash приезжает на парковку и тщательно моет машину снаружи и внутри.",
+w1:"Приезжаем на парковку",w1p:"Жилой комплекс, офис, у дома — моем там, где стоит машина.",w2:"Экономия времени",w2p:"Не нужно ехать на мойку и ждать в очереди. Просто выберите дату.",w3:"Мало воды · эко",w3p:"Используем ровно столько воды, сколько нужно, и экологичные средства.",w4:"Запись в приложении",w4p:"Запись, статус работы и история моек — в одном приложении.",
+sT:"Услуги Hi car wash",sP:"Регулярно по подписке или один раз, когда нужно. Подбираем уход под модель и состояние машины.",
+s1t:"Рекомендуем",s1:"Мойка по подписке",s1a:"1, 2 или 3 раза в неделю, или 2 раза в месяц",s1b:"Мойка кузова на вашем парковочном месте",s1c:"Можно добавить уборку салона",s1d:"Регулярные выезды в жилые комплексы",
+s2t:"Разово",s2:"Разовая выездная мойка",s2a:"Один выезд в удобный день",s2b:"Кузов + салон",s2c:"После консультации по модели и загрязнению",
+s3t:"Премиум",s3:"Химчистка салона · полировка",s3a:"Сиденья, коврики, потолок",s3b:"Полировка и керамическое покрытие",s3c:"Очистка дисков от металла · чернение шин",
+s4t:"B2B",s4:"Корпоративным клиентам",s4a:"Обслуживание автопарков и прокатных авто",s4b:"Партнёрство с ЖК и объектами",s4c:"Предложения о сотрудничестве",
+more:"Записаться →",more2:"Написать нам →",price:"Стоимость зависит от района, модели авто и услуг — сообщаем после консультации.",
+cT:"Как мы ухаживаем",cP:"Внимание к деталям — диски, шины, стёкла и салон.",c1:"Мойка кузова почти без воды",c1p:"Безопасно очищаем лак минимумом воды и не пачкаем парковку.",c2:"Уход за дисками и шинами",c2p:"Удаляем металлические частицы и тормозную пыль, возвращаем шинам чёрный цвет.",c3:"Эко-чистка салона",c3p:"Чистим сиденья, коврики и панель мягкими экологичными средствами.",
+aT:"Районы обслуживания",aP:"Работаем в Пусане и соседних городах Кённам и Ульсана. Точный адрес уточняем при записи.",ci1:"Пусан",ci2:"Кимхэ",ci3:"Янсан",ci4:"Ульсан",ci5:"Чханвон",
+bT:"Запись в 3 шага",b1:"Выберите услугу",b1p:"Подписка, разовая мойка или уход за салоном.",b2:"Авто · адрес · время",b2p:"Укажите модель, место парковки, удобную дату и время.",b3:"Консультация и выезд",b3p:"Подтвердим цену и время, после мойки сообщим о результате.",
+apT:"Приложение Hi car wash",ap1:"Запись на подписку и разовые мойки",ap2:"Сохранение авто и адресов",ap3:"Статус записей и история моек",ap4:"Место парковки и пожелания мастеру",apB:"Открыть · добавить на экран",
+ph1:"Подписка · 1 раз в неделю",ph2:"Разовая мойка",ph3:"Салон · полировка",ph4:"Отправить заявку",
+fT:"Частые вопросы",f1:"Нужно ли куда-то пригонять машину?",f1a:"Нет. Мастер приедет на парковку по адресу записи. Укажите только, где стоит машина, и пожелания.",f2:"Нужно ли мне присутствовать?",f2a:"Для мойки кузова — нет. Для салона нужно открыть машину, способ обсудим при консультации.",f3:"Сколько стоит?",f3a:"Зависит от модели, района и услуг. Позвоните или напишите — назовём точную цену.",f4:"А если дождь?",f4a:"Переносим время по погоде и заранее предупреждаем.",f5:"Можно в подземном паркинге?",f5a:"Да. Мы моем почти без воды, поэтому работаем и в подземных паркингах.",
+kT:"Консультация и запись",kP:"Звоните или пишите. Рады сотрудничеству с компаниями и жилыми комплексами.",fmN:"Имя",fmP:"Телефон",fmC:"Город",fmS:"Услуга",fmM:"Модель авто · пожелания",fmB:"Отправить заявку по SMS",ftA:"Районы: Пусан · Кимхэ · Янсан · Ульсан · Чханвон"},
+en:{nWhy:"About",nSvc:"Services",nCare:"Our care",nArea:"Areas",nFaq:"FAQ",nApp:"Book in the app",
+hT:"Skip the car wash.<br>We come to you.",hP:"Exterior, interior and wheels — right where your car is parked. Hi car wash serves Busan, Gimhae, Yangsan, Ulsan and Changwon.",hB1:"Book in the app",hB2:"Call us",tRep:"Main line",tMob:"Consult · SMS",
+wT:"A wash with no waiting",wP:"While you work or relax, a Hi car wash detailer comes to your parking spot and cleans your car inside and out.",
+w1:"We come to your spot",w1p:"Apartment, office or your street — we wash where the car is.",w2:"Save your time",w2p:"No driving to a wash, no queue. Just pick a date.",w3:"Less water · eco",w3p:"Only the water your car needs, with eco-friendly products.",w4:"Easy app booking",w4p:"Bookings, progress and wash history in one app.",
+sT:"Hi car wash services",sP:"On a regular schedule or just once. Care is tailored to your model and its condition.",
+s1t:"Popular",s1:"Subscription wash",s1a:"1, 2 or 3 times a week, or twice a month",s1b:"Exterior wash at your parking spot",s1c:"Interior cleaning as an add-on",s1d:"Regular visits to apartment complexes",
+s2t:"One-time",s2:"One-day mobile wash",s2a:"One visit on the day you choose",s2b:"Exterior + interior",s2c:"Planned after a quick consultation",
+s3t:"Premium",s3:"Interior care · polish & coating",s3a:"Seats, mats and headliner",s3b:"Polishing and ceramic coating",s3c:"Iron fallout removal · tire dressing",
+s4t:"B2B",s4:"Corporate & partners",s4a:"Fleet and rental car care",s4b:"Apartment and facility partnerships",s4c:"Business proposals",
+more:"Book now →",more2:"Contact us →",price:"Pricing depends on area, vehicle and services, and is quoted after a consultation.",
+cT:"How we care",cP:"Down to the details — wheels, tires, glass and interior.",c1:"Waterless exterior wash",c1p:"We clean the paint safely with minimal water and leave the parking floor clean.",c2:"Wheel & tire care",c2p:"We remove iron fallout and brake dust and restore browned tires.",c3:"Eco interior cleaning",c3p:"Seats, mats and dashboard cleaned with gentle eco-friendly products.",
+aT:"Service areas",aP:"Based in Busan, covering nearby Gyeongnam and Ulsan. We confirm your exact address when you book.",ci1:"Busan",ci2:"Gimhae",ci3:"Yangsan",ci4:"Ulsan",ci5:"Changwon",
+bT:"Book in 3 steps",b1:"Choose a service",b1p:"Subscription, one-day wash or interior care.",b2:"Car · address · time",b2p:"Tell us the model, parking spot and preferred date and time.",b3:"Consult and visit",b3p:"We confirm price and time, then report back after the wash.",
+apT:"Meet the Hi car wash app",ap1:"Book subscription and one-day washes",ap2:"Save your cars and addresses",ap3:"Track bookings and wash history",ap4:"Share parking spot and requests",apB:"Open app · add to home screen",
+ph1:"Subscription · weekly",ph2:"One-day wash",ph3:"Interior · coating",ph4:"Send request",
+fT:"Frequently asked",f1:"Do I need to bring my car anywhere?",f1a:"No. Our detailer comes to the parking spot at your booked address. Just tell us where the car is.",f2:"Do I need to be there?",f2a:"Not for exterior washes. Interior work needs the car opened, so we agree on how during the consultation.",f3:"How much does it cost?",f3a:"It depends on the vehicle, area and services. Call or text us for an exact quote.",f4:"What if it rains?",f4a:"We reschedule around the weather and let you know in advance.",f5:"Underground parking?",f5a:"Yes. Our waterless method barely uses water, so we can work underground.",
+kT:"Consultation & booking",kP:"Call or text us anytime. Corporate and apartment partnerships are welcome.",fmN:"Name",fmP:"Phone",fmC:"City",fmS:"Service",fmM:"Car model · requests",fmB:"Send request by SMS",ftA:"Areas: Busan · Gimhae · Yangsan · Ulsan · Changwon"}};
+const els=[...document.querySelectorAll('[data-t]')];
+D.ko={};els.forEach(e=>{D.ko[e.dataset.t]??=e.innerHTML});
+const btns=[...document.querySelectorAll('.lang button')];
+function setL(l){els.forEach(e=>{const v=D[l][e.dataset.t];if(v!=null)e.innerHTML=v});document.documentElement.lang=l;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('hicar_lang',l)}catch(e){}}
+btns.forEach(b=>b.addEventListener('click',()=>setL(b.dataset.l)));
+let saved='ko';try{saved=localStorage.getItem('hicar_lang')||'ko'}catch(e){}
+if(saved!=='ko'&&D[saved])setL(saved);
+const f=document.getElementById('f'),msg=document.getElementById('msg');
+f.addEventListener('submit',ev=>{ev.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const t=`[Hi car wash]\n${v('fn')} / ${v('fp')}\n${v('fc')} · ${v('fs')}\n${v('fm')}`;
+ msg.style.display='block';msg.textContent=t+'\n\n→ 010-2196-8005';
+ location.href='sms:01021968005?body='+encodeURIComponent(t);
+});
+}
+</script>
+</body>
+</html>

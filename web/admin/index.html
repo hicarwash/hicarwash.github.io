@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hi car wash · админ</title>
+<meta name="claude:search" content="Admin panel for a mobile car wash business. Staff sign in, see incoming booking requests live, filter them by status and city, confirm a time and price, and update each booking's status. Cobalt blue and white dashboard with status tabs and a detail panel, in Korean, Russian and English.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../app/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f6fd,#060d24);--pane:light-dark(#fff,#0d1a42);--ink:light-dark(#0a1433,#eef3ff);--soft:light-dark(#5a6688,#a5b2d6);--blue:#1747ff;--sun:#ffd60a;--line:light-dark(#dfe6f4,#1f3270);--sky:light-dark(#e3efff,#13265c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR","Noto Sans",system-ui,sans-serif;word-break:keep-all}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 16px;border:0;border-radius:12px;font-weight:700;text-decoration:none;background:var(--sky);color:var(--ink)}
+.b.p{background:var(--blue);color:#fff}.b.y{background:var(--sun);color:#0a1433}
+input,select,textarea{font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);min-height:44px;width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--blue);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top b{font-size:18px;font-weight:900;flex:1}
+.lg{display:flex;background:#ffffff22;border-radius:999px;padding:3px}
+.lg button{border:0;background:none;color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;min-height:32px}
+.lg button[aria-pressed=true]{background:var(--sun);color:#0a1433}
+.top .b{min-height:36px;background:#ffffff22;color:#fff}
+main{max-width:1240px;margin:0 auto;padding:18px}
+.card{background:var(--pane);border-radius:18px;padding:22px}
+.login{max-width:400px;margin:60px auto;display:grid;gap:12px}
+.login h1{font-size:26px;margin:0}
+.err{color:#e5484d;font-weight:700;font-size:14px}
+.mono{font-family:ui-monospace,monospace;background:var(--bg);padding:8px;border-radius:8px;overflow-wrap:anywhere;font-size:13px}
+</style>
+<div class="top">
+ <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff"/><path d="M29 7c3 4.2 4.5 7 4.5 9a4.5 4.5 0 0 1-9 0c0-2 1.5-4.8 4.5-9z" fill="#ffd60a"/><text x="6" y="30" font-family="Noto Sans,Arial" font-weight="900" font-size="17" fill="#1747ff">Hi</text></svg>
+ <b id="ttl">Hi car wash · Admin</b>
+ <div class="lg" role="group" aria-label="Language"><button data-l="ko">KO</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+ <button class="b" id="out" hidden>Выйти</button>
+</div>
+<main id="m"></main>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stats div{background:var(--pane);border-radius:16px;padding:16px}
+.stats b{display:block;font-size:34px;font-weight:900;line-height:1.1}
+.stats div:first-child{background:var(--sun);color:#0a1433}
+.stats span{font-size:13px;color:inherit;opacity:.75}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar .tab{border:1px solid var(--line);background:var(--pane);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;min-height:40px}
+.bar .tab[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.bar .tab i{font-style:normal;opacity:.7;margin-inline-start:4px}
+.bar input,.bar select{width:auto;flex:1 1 160px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:16px;align-items:start}
+.rows{display:grid;gap:8px}
+.row{background:var(--pane);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;border:2px solid transparent;cursor:pointer;text-align:start}
+.row[aria-current=true]{border-color:var(--blue)}
+.row.fresh{animation:fl 1.2s 3}
+@keyframes fl{50%{background:var(--sun);color:#0a1433}}
+.row small{color:var(--soft);grid-column:1/-1}
+.st{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;align-self:start}
+.st.new{background:var(--sun);color:#0a1433}.st.confirmed{background:var(--blue);color:#fff}.st.progress{background:#12b76a;color:#fff}.st.done{background:var(--line);color:var(--ink)}.st.cancel_req{background:#e5484d;color:#fff}.st.cancelled{background:var(--line);color:var(--soft)}
+.det{position:sticky;top:12px;display:grid;gap:12px}
+.det h2{margin:0;font-size:20px}
+.kv{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 10px;font-size:14px}
+.kv dt{color:var(--soft)}.kv dd{margin:0;overflow-wrap:anywhere}
+.sts{display:flex;flex-wrap:wrap;gap:6px}
+.sts button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700;min-height:38px}
+.sts button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+label.f{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.empty{text-align:center;color:var(--soft);padding:40px 0}
+@media(max-width:900px){.lay{grid-template-columns:1fr}.det{position:static}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<script src="../app/firebase-config.js"></script>
+<script src="../app/hicar-fb.js"></script>
+<script>
+{
+const L={
+ru:{out:"Выйти",lgT:"Вход для администратора",email:"Email",pw:"Пароль",in:"Войти",badLogin:"Неверный email или пароль",noAcc:"У этого аккаунта нет прав администратора. Добавьте в Firestore документ admins/<UID> (UID ниже) и войдите снова.",
+noCfg:"Firebase ещё не подключён",noCfgP:"Вставьте настройки проекта в файл app/firebase-config.js — инструкция в README (раздел «Firebase»).",
+sNew:"Новые",sToday:"Сегодня",sConf:"Подтверждено",sAll:"Всего",all:"Все",search:"Поиск: имя, телефон, авто, адрес",allCity:"Все города",
+st:{new:"Новая",confirmed:"Подтверждена",progress:"Идёт мойка",done:"Готово",cancel_req:"Запрос отмены",cancelled:"Отменена"},
+none:"Заявок нет",pick:"Выберите заявку слева",svc:"Услуга",car:"Авто",addr:"Адрес",park:"Парковка",when:"Желает",client:"Клиент",memo:"Пожелания",created:"Создана",
+sched:"Подтверждённое время",price:"Цена",note:"Комментарий клиенту",save:"Сохранить",saved:"Сохранено",call:"Позвонить",sms:"SMS клиенту",csv:"CSV",status:"Статус",newAlert:"Новая заявка",
+svcN:{sub:"Подписка",one:"Разовая",pre:"Салон · полировка",biz:"Компания"},freqN:{w1:"1/нед",w2:"2/нед",w3:"3/нед",m2:"2/мес"},timeN:{t1:"утро",t2:"день",t3:"вечер",t4:"любое"},sizeN:{sz1:"малый",sz2:"средний",sz3:"большой",sz4:"SUV"},intN:"+ салон",
+cities:["Пусан","Кимхэ","Янсан","Ульсан","Чханвон"],smsTpl:"[Hi car wash] Запись подтверждена"},
+ko:{out:"로그아웃",lgT:"관리자 로그인",email:"이메일",pw:"비밀번호",in:"로그인",badLogin:"이메일 또는 비밀번호가 올바르지 않습니다",noAcc:"관리자 권한이 없는 계정입니다. Firestore에 admins/<UID> 문서를 추가한 뒤 다시 로그인하세요.",
+noCfg:"Firebase가 아직 연결되지 않았습니다",noCfgP:"app/firebase-config.js 파일에 프로젝트 설정을 넣어 주세요. README 참고.",
+sNew:"신규",sToday:"오늘",sConf:"확정",sAll:"전체",all:"전체",search:"검색: 이름, 연락처, 차량, 주소",allCity:"전체 지역",
+st:{new:"신규",confirmed:"예약 확정",progress:"세차 중",done:"완료",cancel_req:"취소 요청",cancelled:"취소됨"},
+none:"예약이 없습니다",pick:"왼쪽에서 예약을 선택하세요",svc:"서비스",car:"차량",addr:"주소",park:"주차 위치",when:"희망 일정",client:"고객",memo:"요청 사항",created:"접수",
+sched:"확정 일정",price:"요금",note:"고객 안내",save:"저장",saved:"저장됨",call:"전화",sms:"고객에게 문자",csv:"CSV",status:"상태",newAlert:"새 예약",
+svcN:{sub:"정기 구독",one:"원데이",pre:"실내·코팅",biz:"기업"},freqN:{w1:"주1",w2:"주2",w3:"주3",m2:"월2"},timeN:{t1:"오전",t2:"오후",t3:"늦은 오후",t4:"상관없음"},sizeN:{sz1:"경·소형",sz2:"중형",sz3:"대형",sz4:"SUV"},intN:"+ 실내",
+cities:["부산","김해","양산","울산","창원"],smsTpl:"[하이카출장세차] 예약이 확정되었습니다"},
+en:{out:"Sign out",lgT:"Admin sign-in",email:"Email",pw:"Password",in:"Sign in",badLogin:"Wrong email or password",noAcc:"This account is not an admin. Add a Firestore document admins/<UID> (UID below) and sign in again.",
+noCfg:"Firebase is not connected yet",noCfgP:"Put your project settings into app/firebase-config.js — see README.",
+sNew:"New",sToday:"Today",sConf:"Confirmed",sAll:"Total",all:"All",search:"Search: name, phone, car, address",allCity:"All cities",
+st:{new:"New",confirmed:"Confirmed",progress:"Washing",done:"Done",cancel_req:"Cancel request",cancelled:"Cancelled"},
+none:"No bookings",pick:"Select a booking",svc:"Service",car:"Car",addr:"Address",park:"Parking",when:"Wants",client:"Customer",memo:"Requests",created:"Created",
+sched:"Confirmed time",price:"Price",note:"Note to customer",save:"Save",saved:"Saved",call:"Call",sms:"SMS customer",csv:"CSV",status:"Status",newAlert:"New booking",
+svcN:{sub:"Subscription",one:"One-day",pre:"Interior·coating",biz:"Business"},freqN:{w1:"1/wk",w2:"2/wk",w3:"3/wk",m2:"2/mo"},timeN:{t1:"morning",t2:"afternoon",t3:"evening",t4:"any"},sizeN:{sz1:"compact",sz2:"mid",sz3:"full",sz4:"SUV"},intN:"+ interior",
+cities:["Busan","Gimhae","Yangsan","Ulsan","Changwon"],smsTpl:"[Hi car wash] Your booking is confirmed"}};
+let lang='ru';try{lang=localStorage.getItem('hicar_admin_lang')||'ru'}catch(e){}
+const T=k=>L[lang][k];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const m=document.getElementById('m'),out=document.getElementById('out');
+const ST=['new','confirmed','progress','done','cancel_req','cancelled'];
+let rows=[],flt='new',city='',q='',sel=null,unsub=null,first=true,fresh=new Set(),screen='';
+const day=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ts=b=>b.createdAt?.toDate?b.createdAt.toDate():null;
+const svc=b=>(T('svcN')[b.svc]||b.svc||'')+(b.svc==='sub'&&b.freq?' · '+(T('freqN')[b.freq]||b.freq):'')+(b.int?' '+T('intN'):'');
+
+function setLang(l){lang=l;try{localStorage.setItem('hicar_admin_lang',l)}catch(e){}document.documentElement.lang=l;document.querySelectorAll('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));out.textContent=T('out');render()}
+document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+function render(){({cfg:noCfg,login,noacc,dash}[screen]||(()=>{}))()}
+function noCfg(){m.innerHTML=`<div class="card login"><h1>${T('noCfg')}</h1><p>${T('noCfgP')}</p></div>`}
+let lastErr='';
+function login(){
+ m.innerHTML=`<form class="card login" id="lf"><h1>${T('lgT')}</h1><input id="em" type="email" autocomplete="username" placeholder="${T('email')}" required><input id="pw" type="password" autocomplete="current-password" placeholder="${T('pw')}" required><p class="err" id="le">${esc(lastErr)}</p><button class="b p">${T('in')}</button></form>`;
+ document.getElementById('lf').onsubmit=async e=>{e.preventDefault();lastErr='';try{await HB.login(document.getElementById('em').value.trim(),document.getElementById('pw').value)}catch(err){lastErr=T('badLogin');document.getElementById('le').textContent=lastErr}};
+}
+function noacc(){const u=HB.user();m.innerHTML=`<div class="card login"><h1>${T('lgT')}</h1><p class="err">${T('noAcc')}</p><div class="mono">UID: ${esc(u?.uid)}</div><p class="mono">${esc(u?.email)}</p></div>`}
+
+function dash(){
+ const today=day(new Date());
+ const cnt=s=>rows.filter(b=>b.status===s).length;
+ const vis=rows.filter(b=>(flt==='all'||b.status===flt)&&(city===''||String(b.city)===city)&&(!q||[b.name,b.phone,b.model,b.plate,b.detail,b.park,b.memo].join(' ').toLowerCase().includes(q)));
+ m.innerHTML=`<div class="stats"><div><b>${cnt('new')+cnt('cancel_req')}</b><span>${T('sNew')}</span></div><div><b>${rows.filter(b=>ts(b)&&day(ts(b))===today).length}</b><span>${T('sToday')}</span></div><div><b>${cnt('confirmed')}</b><span>${T('sConf')}</span></div><div><b>${rows.length}</b><span>${T('sAll')}</span></div></div>
+ <div class="bar">${['all',...ST].map(s=>`<button class="tab" data-f="${s}" aria-pressed="${flt===s}">${s==='all'?T('all'):T('st')[s]}<i>${s==='all'?rows.length:cnt(s)}</i></button>`).join('')}</div>
+ <div class="bar"><input id="q" placeholder="${T('search')}" value="${esc(q)}"><select id="ct"><option value="">${T('allCity')}</option>${T('cities').map((c,i)=>`<option value="${i}" ${city===String(i)?'selected':''}>${c}</option>`).join('')}</select><button class="b" id="csv">${T('csv')}</button></div>
+ <div class="lay"><div class="rows">${vis.length?vis.map(b=>`<button class="row ${fresh.has(b.id)?'fresh':''}" data-id="${esc(b.id)}" aria-current="${sel===b.id}"><b>${esc(b.name)} · ${esc(b.model)}</b><span class="st ${esc(b.status)}">${esc(T('st')[b.status]||b.status)}</span><small>${esc(svc(b))} · ${esc(T('cities')[b.city]??'')} ${esc(b.detail)} · ${esc(b.date)} ${esc(T('timeN')[b.time]||'')}</small></button>`).join(''):`<p class="empty">${T('none')}</p>`}</div>
+ <div class="det card" id="det"></div></div>`;
+ fresh.clear();
+ m.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{flt=b.dataset.f;dash()});
+ const qi=document.getElementById('q');qi.oninput=()=>{q=qi.value.trim().toLowerCase();const p=qi.selectionStart;dash();const n=document.getElementById('q');n.focus();n.setSelectionRange(p,p)};
+ document.getElementById('ct').onchange=e=>{city=e.target.value;dash()};
+ document.getElementById('csv').onclick=()=>csv(vis);
+ m.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{sel=b.dataset.id;dash();if(innerWidth<900)document.getElementById('det').scrollIntoView({behavior:'smooth'})});
+ detail();
+}
+function detail(){
+ const d=document.getElementById('det');const b=rows.find(r=>r.id===sel);
+ if(!b){d.innerHTML=`<p class="empty">${T('pick')}</p>`;return}
+ const tel=String(b.phone||'').replace(/[^0-9+]/g,'');
+ const smsBody=`${T('smsTpl')}\n${svc(b)}\n${b.schedule||b.date}${b.price?'\n'+b.price:''}\n1644-1267`;
+ d.innerHTML=`<h2>${esc(b.name)} · ${esc(b.phone)}</h2>
+ <dl class="kv"><dt>${T('svc')}</dt><dd>${esc(svc(b))}</dd><dt>${T('car')}</dt><dd>${esc(b.model)} ${esc(b.plate)} · ${esc(T('sizeN')[b.size]||'')}</dd><dt>${T('addr')}</dt><dd>${esc(T('cities')[b.city]??'')} ${esc(b.detail)}</dd><dt>${T('park')}</dt><dd>${esc(b.park||'—')}</dd><dt>${T('when')}</dt><dd>${esc(b.date)} · ${esc(T('timeN')[b.time]||'')}</dd><dt>${T('memo')}</dt><dd>${esc(b.memo||'—')}</dd><dt>${T('created')}</dt><dd>${esc(ts(b)?ts(b).toLocaleString():'')} · ${esc(b.lang||'')}</dd></dl>
+ <div><p class="f" style="margin:0 0 6px;font-weight:700;color:var(--soft);font-size:13px">${T('status')}</p><div class="sts">${ST.map(s=>`<button data-s="${s}" aria-pressed="${b.status===s}">${T('st')[s]}</button>`).join('')}</div></div>
+ <label class="f">${T('sched')}<input id="sc" value="${esc(b.schedule||'')}" placeholder="2026-12-20 10:00"></label>
+ <label class="f">${T('price')}<input id="pr" value="${esc(b.price||'')}" placeholder="₩"></label>
+ <label class="f">${T('note')}<textarea id="nt" rows="2">${esc(b.adminNote||'')}</textarea></label>
+ <div class="acts"><button class="b p" id="sv">${T('save')}</button><a class="b" href="tel:${esc(tel)}">${T('call')}</a><a class="b y" href="sms:${esc(tel)}?body=${encodeURIComponent(smsBody)}">${T('sms')}</a><span id="ok" style="align-self:center;color:#12b76a;font-weight:700"></span></div>`;
+ let pend=b.status;
+ d.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{pend=x.dataset.s;d.querySelectorAll('[data-s]').forEach(y=>y.setAttribute('aria-pressed',y===x))});
+ document.getElementById('sv').onclick=async()=>{const v=id=>document.getElementById(id).value.trim();
+  try{await HB.update(b.id,{status:pend,schedule:v('sc'),price:v('pr'),adminNote:v('nt')});document.getElementById('ok').textContent=T('saved')}catch(e){document.getElementById('ok').textContent=String(e.message||e)}};
+}
+function csv(list){
+ const H=['id','created','status','name','phone','service','model','plate','city','address','parking','date','time','schedule','price','memo'];
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const lines=[H.join(',')].concat(list.map(b=>[b.id,ts(b)?.toISOString(),b.status,b.name,b.phone,svc(b),b.model,b.plate,T('cities')[b.city],b.detail,b.park,b.date,T('timeN')[b.time],b.schedule,b.price,b.memo].map(q).join(',')));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\n')],{type:'text/csv'}));a.download='hicar-bookings-'+day(new Date())+'.csv';a.click();
+}
+function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)();[0,.18].forEach(t=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=880;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.2,c.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t+.15);o.start(c.currentTime+t);o.stop(c.currentTime+t+.16)})}catch(e){}}
+
+const HB=window.HB||{on:false};
+if(!HB.on){screen='cfg';setLang(lang)}
+else{
+ setLang(lang);
+ out.onclick=()=>HB.logout();
+ HB.onAuth(async u=>{
+  if(unsub){unsub();unsub=null}
+  if(!u||u.isAnonymous){out.hidden=true;screen='login';render();return}
+  out.hidden=false;
+  if(!(await HB.isAdmin())){screen='noacc';render();return}
+  screen='dash';first=true;
+  try{if(window.Notification&&Notification.permission==='default')Notification.requestPermission()}catch(e){}
+  unsub=HB.watchAll((list,ch)=>{
+   if(!first){const added=ch.filter(c=>c.type==='added'&&!c.doc.metadata.hasPendingWrites);if(added.length){beep();added.forEach(c=>fresh.add(c.doc.id));const b=added[0].doc.data();try{if(Notification.permission==='granted')new Notification(T('newAlert'),{body:`${b.name} · ${b.model} · ${b.date}`})}catch(e){}}}
+   first=false;rows=list;if(screen==='dash')dash();
+  },err=>{m.innerHTML=`<div class="card"><p class="err">${esc(err.message)}</p></div>`});
+  dash();
+ });
+}
+}
+</script>
+</body>
+</html>

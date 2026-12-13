@@ -1,0 +1,62 @@
+// Hi car wash — Firebase backend (bundled to web/app/hicar-fb.js as window.HB)
+import { initializeApp } from 'firebase/app';
+import { getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth';
+import {
+  initializeFirestore, persistentLocalCache, collection, addDoc, doc, updateDoc, getDoc,
+  query, where, orderBy, limit, onSnapshot, serverTimestamp
+} from 'firebase/firestore';
+
+const cfg = window.HICAR_FIREBASE;
+const HB = { on: false };
+window.HB = HB;
+
+if (cfg && cfg.apiKey && cfg.projectId) {
+  const app = initializeApp(cfg);
+  const auth = getAuth(app);
+  let db;
+  try { db = initializeFirestore(app, { localCache: persistentLocalCache() }); }
+  catch (e) { db = initializeFirestore(app, {}); }
+  const col = collection(db, 'bookings');
+  HB.on = true;
+
+  // wait for a signed-in user (anonymous for customers)
+  const ready = new Promise(res => {
+    const off = onAuthStateChanged(auth, u => { if (u) { off(); res(u); } });
+  });
+  HB.user = () => auth.currentUser;
+
+  // ---------- customer ----------
+  HB.startCustomer = async () => {
+    if (!auth.currentUser) await signInAnonymously(auth);
+    return ready;
+  };
+  const FIELDS = ['svc','freq','int','model','plate','size','city','detail','park','date','time','name','phone','memo','lang','pushToken'];
+  HB.submit = async (b) => {
+    const u = await HB.startCustomer();
+    const data = { uid: u.uid, status: 'new', createdAt: serverTimestamp() };
+    for (const k of FIELDS) if (b[k] !== undefined && b[k] !== null) data[k] = b[k];
+    const r = await addDoc(col, data);
+    return r.id;
+  };
+  HB.watchMine = async (cb, onErr) => {
+    const u = await HB.startCustomer();
+    const q = query(col, where('uid', '==', u.uid), limit(100));
+    const t = b => (b.createdAt && b.createdAt.toMillis) ? b.createdAt.toMillis() : Date.now();
+    return onSnapshot(q, s => cb(s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => t(b) - t(a))), onErr);
+  };
+  HB.requestCancel = (id) => updateDoc(doc(db, 'bookings', id), { status: 'cancel_req' });
+
+  // ---------- admin ----------
+  HB.onAuth = (cb) => onAuthStateChanged(auth, cb);
+  HB.login = (email, pw) => signInWithEmailAndPassword(auth, email, pw);
+  HB.logout = () => signOut(auth);
+  HB.isAdmin = async () => {
+    const u = auth.currentUser; if (!u || u.isAnonymous) return false;
+    try { return (await getDoc(doc(db, 'admins', u.uid))).exists(); } catch (e) { return false; }
+  };
+  HB.watchAll = (cb, onErr) => {
+    const q = query(col, orderBy('createdAt', 'desc'), limit(500));
+    return onSnapshot(q, s => cb(s.docs.map(d => ({ id: d.id, ...d.data() })), s.docChanges()), onErr);
+  };
+  HB.update = (id, data) => updateDoc(doc(db, 'bookings', id), { ...data, updatedAt: serverTimestamp() });
+}
