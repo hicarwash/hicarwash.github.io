@@ -88,7 +88,7 @@ sNew:"Новые",sToday:"Сегодня",sConf:"Подтверждено",sAll:
 st:{new:"Новая",confirmed:"Подтверждена",progress:"Идёт мойка",done:"Готово",cancel_req:"Запрос отмены",cancelled:"Отменена"},
 none:"Заявок нет",pick:"Выберите заявку слева",svc:"Услуга",car:"Авто",addr:"Адрес",park:"Парковка",when:"Желает",client:"Клиент",memo:"Пожелания",created:"Создана",
 sched:"Подтверждённое время",price:"Цена",note:"Комментарий клиенту",save:"Сохранить",saved:"Сохранено",call:"Позвонить",sms:"SMS клиенту",csv:"CSV",status:"Статус",newAlert:"Новая заявка",
-svcN:{sub:"Подписка",one:"Разовая",pre:"Салон · полировка",biz:"Компания"},freqN:{w1:"1/нед",w2:"2/нед",w3:"3/нед",m2:"2/мес"},timeN:{t1:"утро",t2:"день",t3:"вечер",t4:"любое"},sizeN:{sz1:"малый",sz2:"средний",sz3:"большой",sz4:"SUV"},intN:"+ салон",
+svcN:{sub:"Подписка",one:"Разовая",pre:"Салон · полировка",biz:"Компания"},freqN:{w1:"1/нед",w2:"2/нед",w3:"3/нед",m2:"2/мес"},timeN:{t1:"утро",t2:"день",t3:"вечер",t4:"любое",t5:"16–22",t6:"23–06 (ночь)"},sizeN:{sz1:"малый",sz2:"средний",sz3:"большой",sz4:"SUV"},intN:"+ салон",
 cities:["Пусан","Кимхэ","Янсан","Ульсан","Чханвон"],smsTpl:"[Hi car wash] Запись подтверждена"},
 ko:{out:"로그아웃",lgT:"관리자 로그인",email:"이메일",pw:"비밀번호",in:"로그인",badLogin:"이메일 또는 비밀번호가 올바르지 않습니다",noAcc:"관리자 권한이 없는 계정입니다. Firestore에 admins/<UID> 문서를 추가한 뒤 다시 로그인하세요.",
 noCfg:"Firebase가 아직 연결되지 않았습니다",noCfgP:"app/firebase-config.js 파일에 프로젝트 설정을 넣어 주세요. README 참고.",
@@ -96,7 +96,7 @@ sNew:"신규",sToday:"오늘",sConf:"확정",sAll:"전체",all:"전체",search:"
 st:{new:"신규",confirmed:"예약 확정",progress:"세차 중",done:"완료",cancel_req:"취소 요청",cancelled:"취소됨"},
 none:"예약이 없습니다",pick:"왼쪽에서 예약을 선택하세요",svc:"서비스",car:"차량",addr:"주소",park:"주차 위치",when:"희망 일정",client:"고객",memo:"요청 사항",created:"접수",
 sched:"확정 일정",price:"요금",note:"고객 안내",save:"저장",saved:"저장됨",call:"전화",sms:"고객에게 문자",csv:"CSV",status:"상태",newAlert:"새 예약",
-svcN:{sub:"정기 구독",one:"원데이",pre:"실내·코팅",biz:"기업"},freqN:{w1:"주1",w2:"주2",w3:"주3",m2:"월2"},timeN:{t1:"오전",t2:"오후",t3:"늦은 오후",t4:"상관없음"},sizeN:{sz1:"경·소형",sz2:"중형",sz3:"대형",sz4:"SUV"},intN:"+ 실내",
+svcN:{sub:"정기 구독",one:"원데이",pre:"실내·코팅",biz:"기업"},freqN:{w1:"주1",w2:"주2",w3:"주3",m2:"월2"},timeN:{t1:"오전",t2:"오후",t3:"늦은 오후",t4:"상관없음",t5:"오후 16~22시",t6:"야간 23~06시"},sizeN:{sz1:"경·소형",sz2:"중형",sz3:"대형",sz4:"SUV"},intN:"+ 실내",
 cities:["부산","김해","양산","울산","창원"],smsTpl:"[하이카출장세차] 예약이 확정되었습니다"},
 en:{out:"Sign out",lgT:"Admin sign-in",email:"Email",pw:"Password",in:"Sign in",badLogin:"Wrong email or password",noAcc:"This account is not an admin. Add a Firestore document admins/<UID> (UID below) and sign in again.",
 noCfg:"Firebase is not connected yet",noCfgP:"Put your project settings into app/firebase-config.js — see README.",
@@ -104,7 +104,7 @@ sNew:"New",sToday:"Today",sConf:"Confirmed",sAll:"Total",all:"All",search:"Searc
 st:{new:"New",confirmed:"Confirmed",progress:"Washing",done:"Done",cancel_req:"Cancel request",cancelled:"Cancelled"},
 none:"No bookings",pick:"Select a booking",svc:"Service",car:"Car",addr:"Address",park:"Parking",when:"Wants",client:"Customer",memo:"Requests",created:"Created",
 sched:"Confirmed time",price:"Price",note:"Note to customer",save:"Save",saved:"Saved",call:"Call",sms:"SMS customer",csv:"CSV",status:"Status",newAlert:"New booking",
-svcN:{sub:"Subscription",one:"One-day",pre:"Interior·coating",biz:"Business"},freqN:{w1:"1/wk",w2:"2/wk",w3:"3/wk",m2:"2/mo"},timeN:{t1:"morning",t2:"afternoon",t3:"evening",t4:"any"},sizeN:{sz1:"compact",sz2:"mid",sz3:"full",sz4:"SUV"},intN:"+ interior",
+svcN:{sub:"Subscription",one:"One-day",pre:"Interior·coating",biz:"Business"},freqN:{w1:"1/wk",w2:"2/wk",w3:"3/wk",m2:"2/mo"},timeN:{t1:"morning",t2:"afternoon",t3:"evening",t4:"any",t5:"16–22",t6:"night 23–06"},sizeN:{sz1:"compact",sz2:"mid",sz3:"full",sz4:"SUV"},intN:"+ interior",
 cities:["Busan","Gimhae","Yangsan","Ulsan","Changwon"],smsTpl:"[Hi car wash] Your booking is confirmed"}};
 let lang='ru';try{lang=localStorage.getItem('hicar_admin_lang')||'ru'}catch(e){}
 const T=k=>L[lang][k];
