@@ -68,6 +68,7 @@ header .btn{min-height:42px;padding:0 18px;font-size:14px}
   <a class="btn b" href="app/" data-t="nApp">앱으로 예약</a>
  </div>
 </header>
+<div id="banner" hidden></div>
 
 <style>
 .hero{background:var(--blue);color:#fff;padding:56px 0 0;overflow:hidden;position:relative}
@@ -90,11 +91,11 @@ header .btn{min-height:42px;padding:0 18px;font-size:14px}
    <p data-t="hP">주차된 그 자리에서 외부·실내·휠까지. 부산·김해·양산·울산·창원 어디든 하이카가 출장 세차해 드립니다.</p>
    <div class="cta">
     <a class="btn y" href="app/" data-t="hB1">앱으로 예약하기</a>
-    <a class="btn o" href="tel:01021968005" data-t="hB2">전화 상담</a>
+    <a class="btn o" href="tel:01021968005" data-ph="mobile" data-t="hB2">전화 상담</a>
    </div>
    <div class="tel">
-    <a href="tel:16441267"><span data-t="tRep">대표번호</span>1644-1267</a>
-    <a href="tel:01021968005"><span data-t="tMob">상담 · 문자</span>010-2196-8005</a>
+    <a href="tel:16441267" data-ph="main"><span data-t="tRep">대표번호</span><i data-phn="main">1644-1267</i></a>
+    <a href="tel:01021968005" data-ph="mobile"><span data-t="tMob">상담 · 문자</span><i data-phn="mobile">010-2196-8005</i></a>
    </div>
   </div>
   <svg class="art" viewBox="0 0 640 460" role="img" aria-label="출장세차 일러스트">
@@ -160,6 +161,12 @@ header .btn{min-height:42px;padding:0 18px;font-size:14px}
 .card .more{margin-top:auto;padding-top:12px;font-weight:700;color:var(--blue);text-decoration:none}
 .card.main{background:var(--blue);color:#fff}.card.main ul{color:#dfe7ff}.card.main .more{color:var(--sun)}
 .price{margin-top:26px;font-size:15px;color:var(--soft)}
+#plist{margin-top:28px;background:var(--bg);border-radius:26px;padding:10px 26px}
+#plist h3{font-size:22px;font-weight:900;margin:16px 0 6px}
+#plist .pr{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line);font-size:17px}
+#plist .pr:last-child{border:0}#plist .pr b{color:var(--blue);white-space:nowrap;font-weight:900}
+#banner{background:var(--sun);color:#0a1433;font-weight:700;text-align:center;padding:12px 20px;font-size:15px;white-space:pre-line}
+.nums .kk{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#fee500;color:#191919;font-size:18px;margin-top:18px}
 @media(max-width:760px){.svc .grid{grid-template-columns:1fr}}
 </style>
 <section class="svc" id="services">
@@ -172,6 +179,7 @@ header .btn{min-height:42px;padding:0 18px;font-size:14px}
    <div class="card"><span class="tag" data-t="s3t">프리미엄</span><h3 data-t="s3">실내 케어 · 광택 코팅</h3><ul><li data-t="s3a">시트·매트·천장 실내 클리닝</li><li data-t="s3b">광택 및 유리막 코팅</li><li data-t="s3c">휠 철분 제거 · 타이어 드레싱</li></ul><a class="more" href="app/#book" data-t="more">예약하기 →</a></div>
    <div class="card"><span class="tag" data-t="s4t">B2B</span><h3 data-t="s4">기업 · 제휴 세차</h3><ul><li data-t="s4a">법인 차량 · 렌터카 정기 관리</li><li data-t="s4b">아파트 · 시설 제휴</li><li data-t="s4c">사업 협력 제안</li></ul><a class="more" href="#contact" data-t="more2">문의하기 →</a></div>
   </div>
+  <div id="plist" hidden></div>
   <p class="price" data-t="price">요금은 서비스 지역, 차종, 케어 항목을 확인한 뒤 상담을 통해 안내해 드립니다.</p>
  </div>
 </section>
@@ -306,8 +314,9 @@ input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radiu
   <div class="nums">
    <h2 data-t="kT">상담 · 예약 문의</h2>
    <p class="lead" data-t="kP">전화나 문자로 편하게 문의하세요. 기업·아파트 제휴도 환영합니다.</p>
-   <a href="tel:16441267"><small data-t="tRep">대표번호</small>1644-1267</a>
-   <a href="tel:01021968005"><small data-t="tMob">상담 · 문자</small>010-2196-8005</a>
+   <a href="tel:16441267" data-ph="main"><small data-t="tRep">대표번호</small><i data-phn="main">1644-1267</i></a>
+   <a href="tel:01021968005" data-ph="mobile"><small data-t="tMob">상담 · 문자</small><i data-phn="mobile">010-2196-8005</i></a>
+   <a href="#" data-kakao hidden class="kk">KakaoTalk</a><p data-email hidden class="lead"></p>
   </div>
   <form id="f">
    <div class="two">
@@ -333,10 +342,11 @@ footer b{color:#fff;font-size:18px}
 <footer>
  <div class="wrap">
   <div><b>하이카출장세차 · Hi car wash</b><br><span data-t="ftA">서비스 지역: 부산 · 김해 · 양산 · 울산 · 창원</span></div>
-  <div>1644-1267 · 010-2196-8005<br>© 2026 Hi car wash</div>
+  <div><i data-phn="main">1644-1267</i> · <i data-phn="mobile">010-2196-8005</i><br>© 2026 Hi car wash</div>
  </div>
 </footer>
 
+<script>window.HPH={main:'1644-1267',mobile:'010-2196-8005'};</script>
 <script>
 {
 const D={
@@ -379,14 +389,15 @@ D.ko={};els.forEach(e=>{D.ko[e.dataset.t]??=e.innerHTML});
 const btns=[...document.querySelectorAll('.lang button')];
 function setL(l){els.forEach(e=>{const v=D[l][e.dataset.t];if(v!=null)e.innerHTML=v});document.documentElement.lang=l;document.dispatchEvent(new CustomEvent('hlang',{detail:l}));btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('hicar_lang',l)}catch(e){}}
 btns.forEach(b=>b.addEventListener('click',()=>setL(b.dataset.l)));
+window.HI18N={D,setL,cur:()=>document.documentElement.lang||'ko'};
 let saved='ko';try{saved=localStorage.getItem('hicar_lang')||'ko'}catch(e){}
 if(saved!=='ko'&&D[saved])setL(saved);
 const f=document.getElementById('f'),msg=document.getElementById('msg');
 f.addEventListener('submit',ev=>{ev.preventDefault();
  const v=id=>document.getElementById(id).value.trim();
  const t=`[Hi car wash]\n${v('fn')} / ${v('fp')}\n${v('fc')} · ${v('fs')}\n${v('fm')}`;
- msg.style.display='block';msg.textContent=t+'\n\n→ 010-2196-8005';
- location.href='sms:01021968005?body='+encodeURIComponent(t);
+ msg.style.display='block';msg.textContent=t+'\n\n→ '+window.HPH.mobile;
+ location.href='sms:'+window.HPH.mobile.replace(/[^0-9+]/g,'')+'?body='+encodeURIComponent(t);
 });
 }
 </script>
@@ -407,6 +418,35 @@ if(window.L){
  L.circle([35.33,128.98],{radius:42000,color:'#1747ff',weight:2,fillOpacity:.08}).addTo(m);
  document.addEventListener('hlang',e=>{lang=e.detail;draw();links()});
 }else{document.addEventListener('hlang',e=>{lang=e.detail;links()});document.getElementById('map').style.display='none'}
+}
+</script>
+<script src="app/firebase-config.js"></script>
+<script>
+{
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PT={ko:'요금 안내',ru:'Цены',en:'Prices'};
+let C=null,base=null;
+function apply(c){
+ if(!c)return;C=c;const I=window.HI18N;if(!I)return;
+ if(!base)base=JSON.parse(JSON.stringify(I.D));
+ for(const l of ['ko','ru','en']){I.D[l]=Object.assign({},base[l]);const t=(c.text||{})[l]||{};for(const k in t){if(String(t[k]).trim())I.D[l][k]=esc(t[k]).replace(/\n/g,'<br>')}}
+ const ph=c.phones||{};for(const k of ['main','mobile']){const v=(ph[k]||'').trim();if(!v)continue;window.HPH[k]=v;
+  document.querySelectorAll(`[data-phn="${k}"]`).forEach(e=>e.textContent=v);
+  document.querySelectorAll(`[data-ph="${k}"]`).forEach(e=>e.href='tel:'+v.replace(/[^0-9+]/g,''))}
+ const kk=document.querySelector('[data-kakao]');if(c.kakao){kk.href=c.kakao;kk.target='_blank';kk.rel='noopener';kk.hidden=false}else kk.hidden=true;
+ const em=document.querySelector('[data-email]');if(c.email){em.textContent=c.email;em.hidden=false}else em.hidden=true;
+ I.setL(I.cur());
+}
+function render(l){
+ if(!C)return;
+ const b=document.getElementById('banner'),bt=C.banner&&C.banner.on&&(C.banner[l]||C.banner.ko);b.hidden=!bt;b.textContent=bt||'';
+ const pl=document.getElementById('plist'),it=(C.prices&&C.prices.show&&C.prices.items||[]).filter(x=>(x.ko||x[l])&&x.price);
+ pl.hidden=!it.length;pl.innerHTML=it.length?`<h3>${PT[l]||PT.ko}</h3>`+it.map(x=>`<div class="pr"><span>${esc(x[l]||x.ko)}</span><b>${esc(x.price)}</b></div>`).join(''):'';
+}
+document.addEventListener('hlang',e=>render(e.detail));
+try{const c=JSON.parse(localStorage.getItem('hicar_site')||'null');if(c)apply(c)}catch(e){}
+const F=window.HICAR_FIREBASE;
+if(F)fetch(`https://firestore.googleapis.com/v1/projects/${F.projectId}/databases/(default)/documents/site/content?key=${F.apiKey}`).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.fields||!j.fields.json)return;const c=JSON.parse(j.fields.json.stringValue);try{localStorage.setItem('hicar_site',JSON.stringify(c))}catch(e){}apply(c)}).catch(()=>{});
 }
 </script>
 </body>
