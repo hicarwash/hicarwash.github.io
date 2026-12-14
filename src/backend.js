@@ -1,6 +1,6 @@
 // Hi car wash — Firebase backend (bundled to web/app/hicar-fb.js as window.HB)
 import { initializeApp } from 'firebase/app';
-import { getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth';
+import { getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged, GoogleAuthProvider, linkWithPopup, signInWithPopup, signInWithCredential } from 'firebase/auth';
 import {
   initializeFirestore, persistentLocalCache, collection, addDoc, doc, updateDoc, getDoc, setDoc,
   query, where, orderBy, limit, onSnapshot, serverTimestamp
@@ -49,6 +49,26 @@ if (cfg && cfg.apiKey && cfg.projectId) {
     const t = b => (b.createdAt && b.createdAt.toMillis) ? b.createdAt.toMillis() : Date.now();
     return onSnapshot(q, s => cb(s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => t(b) - t(a))), onErr);
   };
+  // ---------- customer account (Google) ----------
+  HB.onUser = (cb) => onAuthStateChanged(auth, cb);
+  HB.googleLogin = async () => {
+    const p = new GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
+    const cur = auth.currentUser;
+    if (cur && cur.isAnonymous) {
+      try { return (await linkWithPopup(cur, p)).user; }
+      catch (e) {
+        if (e.code === 'auth/credential-already-in-use' || e.code === 'auth/email-already-in-use') {
+          const cred = GoogleAuthProvider.credentialFromError(e);
+          if (cred) return (await signInWithCredential(auth, cred)).user;
+        }
+        throw e;
+      }
+    }
+    return (await signInWithPopup(auth, p)).user;
+  };
+  HB.customerLogout = async () => { await signOut(auth); await signInAnonymously(auth); };
+  HB.getProfile = async () => { const u = auth.currentUser; if (!u || u.isAnonymous) return null; const d = await getDoc(doc(db, 'users', u.uid)); return d.exists() ? d.data() : {}; };
+  HB.saveProfile = async (data) => { const u = auth.currentUser; if (!u || u.isAnonymous) return; await setDoc(doc(db, 'users', u.uid), { ...data, updatedAt: serverTimestamp() }, { merge: true }); };
   HB.requestCancel = (id) => updateDoc(doc(db, 'bookings', id), { status: 'cancel_req' });
 
   // ---------- admin ----------
