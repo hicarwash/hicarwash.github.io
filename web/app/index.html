@@ -110,8 +110,8 @@ main{padding:16px}
 <div id="toast" role="status"></div>
 <nav class="tabs" aria-label="tabs"><div id="tabs"></div></nav>
 
-<script src="firebase-config.js?v=20261214b"></script>
-<script src="hicar-fb.js?v=20261214b"></script>
+<script src="firebase-config.js?v=20261214c"></script>
+<script src="hicar-fb.js?v=20261214c"></script>
 <script>
 {
 let USER=null,AUTHREADY=false;function pushProfile(){if(HB.on&&USER&&!USER.isAnonymous&&HB.saveProfile){const me=ls.get('me',{});HB.saveProfile({cars:ls.get('cars',[]),addrs:ls.get('addrs',[]),name:me.name||'',phone:me.phone||''}).catch(e=>console.warn(e))}}
@@ -281,14 +281,14 @@ function my(){
  const cars=ls.get('cars',[]),addrs=ls.get('addrs',[]);
  const logged=USER&&!USER.isAnonymous;
  const acc=!HB.on?'':!AUTHREADY?`<div class="pane"><p class="note" style="margin:0">…</p></div>`:logged?`<div class="pane acc"><div class="av">${esc((USER.displayName||USER.email||'?')[0].toUpperCase())}</div><div style="flex:1;min-width:0"><b>${esc(USER.displayName||'')}</b><br><small>${esc(USER.email||'')}</small></div><button class="b g s" id="lo">${T('logout')}</button></div>`
-  :`<div class="pane"><h3>${T('accT')}</h3><p class="note" style="margin:0 0 12px">${T('accP')}</p>${window.Capacitor?`<p class="note">${T('apkNote')}</p>`:OFFICIAL?`<button class="b gbtn" id="gl"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.4 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>${T('google')}</button>`:''}<p class="note" id="lerr" style="color:#e5484d"></p></div>`;
+  :`<div class="pane"><h3>${T('accT')}</h3><p class="note" style="margin:0 0 12px">${T('accP')}</p>${(window.Capacitor||OFFICIAL)?`<button class="b gbtn" id="gl"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.4 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>${T('google')}</button>`:''}<p class="note" id="lerr" style="color:#e5484d"></p></div>`;
  view.innerHTML=acc+`<div class="pane"><h3>${T('myCars')}</h3>${cars.length?cars.map((c,i)=>`<div class="bk"><div class="r"><span>${esc(c.model)} ${esc(c.plate)}</span><button class="b g s" data-dc="${i}">${T('del')}</button></div></div>`).join(''):`<p class="note">—</p>`}</div>
  <div class="pane"><h3>${T('myAddr')}</h3>${addrs.length?addrs.map((a,i)=>`<div class="bk"><div class="r"><span>${esc(T('cities')[a.city])} ${esc(a.detail)}</span><button class="b g s" data-da="${i}">${T('del')}</button></div></div>`).join(''):`<p class="note">—</p>`}</div>
  <div class="pane list"><h3>${T('contact')}</h3><a href="tel:${PH2}"><span>${esc(PHD.main)}</span><span>›</span></a><a href="tel:${PH1}"><span>${esc(PHD.mobile)}</span><span>›</span></a>${window.Capacitor?"":`<a href="../"><span>${T("web")}</span><span>›</span></a>`}
  <p class="note">${T('notice')}: ${T('noticeV')}</p><p class="note">${T('area')}: ${T('areaV')}</p>${inst?`<button class="b p" id="ins" style="margin-top:10px">${T('install')}</button>`:''}</div>`;
  view.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{cars.splice(b.dataset.dc,1);ls.set('cars',cars);pushProfile();my()});
  view.querySelectorAll('[data-da]').forEach(b=>b.onclick=()=>{addrs.splice(b.dataset.da,1);ls.set('addrs',addrs);pushProfile();my()});
- const gl=document.getElementById('gl');if(gl)gl.onclick=async()=>{gl.disabled=true;try{await HB.googleLogin()}catch(e){console.warn(e);const er=document.getElementById('lerr');if(er)er.textContent=T('loginErr')+(e.code==='auth/popup-blocked'?' (popup)':'')}gl.disabled=false};
+ const gl=document.getElementById('gl');if(gl&&window.Capacitor)gl.onclick=()=>{location.href='https://hicarwash.github.io/app/applogin.html?l='+lang};else if(gl)gl.onclick=async()=>{gl.disabled=true;try{await HB.googleLogin()}catch(e){console.warn(e);const er=document.getElementById('lerr');if(er)er.textContent=T('loginErr')+(e.code==='auth/popup-blocked'?' (popup)':'')}gl.disabled=false};
  const lo=document.getElementById('lo');if(lo)lo.onclick=async()=>{await HB.customerLogout();ls.set('cars',[]);ls.set('addrs',[]);ls.set('me',{});ls.set('bookings',[]);my()};
  const ib=document.getElementById('ins');if(ib)ib.onclick=async()=>{inst.prompt();await inst.userChoice;inst=null;my()};
 }
@@ -305,6 +305,10 @@ function noti(){
 }
 async function sysNotify(m){try{if(!window.Notification||Notification.permission!=='granted')return;const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r&&r.showNotification)await r.showNotification('Hi car wash',{body:m,icon:'icon-192.png',badge:'icon-192.png',tag:'hicar',renotify:true,data:{url:'./#noti'}});else new Notification('Hi car wash',{body:m,icon:'icon-192.png'})}catch(e){}}
 const R={home,book,list,my,done,noti};
+{const AP=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
+ if(AP&&HB.on){const h=async url=>{if(!url||url.indexOf('com.hicar.carwash://auth')!==0)return;let t=null;try{t=new URL(url.replace('com.hicar.carwash://','https://x/')).searchParams.get('t')}catch(e){}
+  if(!t)return;try{await HB.googleWithIdToken(t);location.hash='my';route()}catch(e){console.warn(e);toast(T('loginErr'))}};
+  try{AP.addListener('appUrlOpen',e=>h(e.url));AP.getLaunchUrl().then(r=>r&&h(r.url)).catch(()=>{})}catch(e){}}}
 function route(){const h=location.hash.slice(1)||'home';const r=R[h]?h:'home';R[r]();tabs(r==='done'?'book':r);document.querySelectorAll('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));document.documentElement.lang=lang;scrollTo(0,0)}
 document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>{if(location.hash==='#book'){const f=document.getElementById('bf');if(f)f.dispatchEvent(new Event('input'))}lang=b.dataset.l;ls.set('lang2',lang);try{localStorage.setItem('hicar_lang',lang)}catch(e){}route()});
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',4000)}

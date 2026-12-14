@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hi car wash · Google 로그인</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1747ff">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f6fd,#060d24);--pane:light-dark(#fff,#0d1a42);--ink:light-dark(#0a1433,#eef3ff);--soft:light-dark(#5a6688,#a5b2d6)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR","Noto Sans",system-ui,sans-serif;padding:20px}
+.card{background:var(--pane);border-radius:24px;padding:28px 22px;max-width:380px;width:100%;text-align:center;display:grid;gap:14px}
+h1{font-size:22px;margin:0}
+p{color:var(--soft);margin:0}
+.b{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer;width:100%}
+.g{background:#fff;color:#1f1f1f;border:1px solid #dadce0}
+.y{background:#ffd60a;color:#0a1433}
+.err{color:#e5484d;font-weight:700}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="card">
+ <svg width="56" height="56" viewBox="0 0 40 40" style="margin:0 auto" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1747ff"/><path d="M29 7c3 4.2 4.5 7 4.5 9a4.5 4.5 0 0 1-9 0c0-2 1.5-4.8 4.5-9z" fill="#ffd60a"/><text x="6" y="30" font-family="Noto Sans,Arial" font-weight="900" font-size="17" fill="#fff">Hi</text></svg>
+ <h1 id="t1"></h1>
+ <p id="t2"></p>
+ <button class="b g" id="go"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.4 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span id="t3"></span></button>
+ <a class="b y" id="back" hidden></a>
+ <p class="err" id="err"></p>
+</div>
+<script src="firebase-config.js?v=20261214c"></script>
+<script src="hicar-fb.js?v=20261214c"></script>
+<script>
+{
+const L={
+ ko:{t1:"Google로 로그인",t2:"로그인 후 Hi car wash 앱으로 돌아갑니다.",t3:"Google 계정 선택",back:"앱으로 돌아가기",ok:"로그인되었습니다. 아래 버튼을 눌러 앱으로 돌아가세요.",err:"로그인에 실패했습니다. 다시 시도해 주세요."},
+ ru:{t1:"Вход через Google",t2:"После входа вы вернётесь в приложение Hi car wash.",t3:"Выбрать аккаунт Google",back:"Вернуться в приложение",ok:"Вход выполнен. Нажмите кнопку ниже, чтобы вернуться в приложение.",err:"Не удалось войти. Попробуйте ещё раз."},
+ en:{t1:"Sign in with Google",t2:"After signing in you will return to the Hi car wash app.",t3:"Choose Google account",back:"Back to the app",ok:"Signed in. Tap the button below to return to the app.",err:"Sign-in failed. Please try again."}};
+const lang=new URLSearchParams(location.search).get('l');const T=L[lang]||L.ko;
+const $=id=>document.getElementById(id);
+$('t1').textContent=T.t1;$('t2').textContent=T.t2;$('t3').textContent=T.t3;$('back').textContent=T.back;
+$('go').onclick=async()=>{
+ $('err').textContent='';$('go').disabled=true;
+ try{
+  const tok=await window.HB.googleIdToken();
+  if(!tok)throw new Error('no token');
+  const url='com.hicar.carwash://auth?t='+encodeURIComponent(tok);
+  $('back').href=url;$('back').hidden=false;$('go').hidden=true;$('t2').textContent=T.ok;
+  location.href=url;
+ }catch(e){console.warn(e);$('err').textContent=T.err;$('go').disabled=false}
+};
+}
+</script>
+</body>
+</html>
