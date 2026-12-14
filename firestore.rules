@@ -34,6 +34,12 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // содержимое сайта (цены, телефоны, тексты): читают все, меняют только админы
+    match /site/{id} {
+      allow read: if true;
+      allow write: if isAdmin() && request.resource.data.json is string && request.resource.data.json.size() < 60000;
+    }
+
     // список администраторов: документ admins/<UID>. Создаётся вручную в консоли.
     match /admins/{uid} {
       allow read: if signedIn() && request.auth.uid == uid;
