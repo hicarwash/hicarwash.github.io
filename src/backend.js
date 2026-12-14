@@ -32,11 +32,16 @@ if (cfg && cfg.apiKey && cfg.projectId) {
   };
   const FIELDS = ['svc','freq','int','model','plate','size','city','detail','park','date','time','name','phone','memo','lang','pushToken','extraNames','est'];
   HB.submit = async (b) => {
-    const u = await HB.startCustomer();
+    // sign in (retry once on a slow network)
+    let u;
+    try { u = await HB.startCustomer(); }
+    catch (e) { await new Promise(r => setTimeout(r, 1500)); u = await HB.startCustomer(); }
     const data = { uid: u.uid, status: 'new', createdAt: serverTimestamp() };
     for (const k of FIELDS) if (b[k] !== undefined && b[k] !== null) data[k] = b[k];
-    const r = await addDoc(col, data);
-    return r.id;
+    // id is made on the phone, so the write is queued offline and never duplicated
+    const ref = doc(col);
+    const sent = setDoc(ref, data);
+    return { id: ref.id, sent };
   };
   HB.watchMine = async (cb, onErr) => {
     const u = await HB.startCustomer();
