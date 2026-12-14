@@ -242,6 +242,7 @@ header .btn{min-height:42px;padding:0 18px;font-size:14px}
 .steps b{font-size:20px;display:block;margin-bottom:6px}.steps p{margin:0;color:var(--soft)}
 .app{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:80px;background:var(--blue);color:#fff;border-radius:32px;padding:44px;overflow:hidden}
 .app ul{padding-inline-start:20px;margin:16px 0 26px}
+.inst{display:flex;flex-wrap:wrap;gap:10px}.insth{font-size:14px;opacity:.85;margin:12px 0 0}
 .phone{justify-self:center;width:230px;border-radius:36px;background:#0a1433;padding:12px;box-shadow:0 30px 60px #0005}
 .phone .scr{background:#fff;border-radius:26px;color:#0a1433;padding:18px 14px;font-size:13px;display:grid;gap:10px}
 .phone .scr .h{font-weight:900;font-size:16px}.phone .pill{background:#e3efff;border-radius:12px;padding:10px}
@@ -265,7 +266,11 @@ header .btn{min-height:42px;padding:0 18px;font-size:14px}
      <li data-t="ap3">예약 현황과 세차 이력 확인</li>
      <li data-t="ap4">주차 위치 · 요청 사항 전달</li>
     </ul>
-    <a class="btn y" href="app/" data-t="apB">앱 열기 · 홈 화면에 추가</a>
+    <div class="inst">
+     <a class="btn y" href="https://github.com/hicarwash/hicarwash.github.io/releases/latest/download/HiCarWash.apk" data-t="apAnd">Android 앱 다운로드</a>
+     <a class="btn o" href="app/" data-t="apIos">iPhone · 홈 화면에 추가</a>
+    </div>
+    <p class="insth" data-t="apIosH">iPhone: Safari에서 앱을 열고 공유 ⬆︎ → «홈 화면에 추가»를 누르세요.</p>
    </div>
    <div class="phone" aria-hidden="true"><div class="scr">
     <div class="h">Hi car wash</div>
@@ -364,7 +369,7 @@ more:"Записаться →",more2:"Написать нам →",price:"Ст�
 cT:"Как мы ухаживаем",cP:"Внимание к деталям — диски, шины, стёкла и салон.",c1:"Мойка кузова почти без воды",c1p:"Безопасно очищаем лак минимумом воды и не пачкаем парковку.",c2:"Уход за дисками и шинами",c2p:"Удаляем металлические частицы и тормозную пыль, возвращаем шинам чёрный цвет.",c3:"Эко-чистка салона",c3p:"Чистим сиденья, коврики и панель мягкими экологичными средствами.",
 aT:"Районы обслуживания",aP:"Работаем в Пусане и соседних городах Кённам и Ульсана. Точный адрес уточняем при записи.",ci1:"Пусан",ci2:"Кимхэ",ci3:"Янсан",ci4:"Ульсан",ci5:"Чханвон",
 bT:"Запись в 3 шага",b1:"Выберите услугу",b1p:"Подписка, разовая мойка или уход за салоном.",b2:"Авто · адрес · время",b2p:"Укажите модель, место парковки, удобную дату и время.",b3:"Консультация и выезд",b3p:"Подтвердим цену и время, после мойки сообщим о результате.",
-apT:"Приложение Hi car wash",ap1:"Запись на подписку и разовые мойки",ap2:"Сохранение авто и адресов",ap3:"Статус записей и история моек",ap4:"Место парковки и пожелания мастеру",apB:"Открыть · добавить на экран",
+apT:"Приложение Hi car wash",apAnd:"Скачать для Android",apIos:"iPhone · на экран «Домой»",apIosH:"iPhone: откройте приложение в Safari, нажмите «Поделиться» ⬆︎ → «На экран „Домой“».",ap1:"Запись на подписку и разовые мойки",ap2:"Сохранение авто и адресов",ap3:"Статус записей и история моек",ap4:"Место парковки и пожелания мастеру",apB:"Открыть · добавить на экран",
 ph1:"Подписка · 1 раз в неделю",ph2:"Разовая мойка",ph3:"Салон · полировка",ph4:"Отправить заявку",
 fT:"Частые вопросы",f1:"Нужно ли куда-то пригонять машину?",f1a:"Нет. Мастер приедет на парковку по адресу записи. Укажите только, где стоит машина, и пожелания.",f2:"Нужно ли мне присутствовать?",f2a:"Для мойки кузова — нет. Для салона нужно открыть машину, способ обсудим при консультации.",f3:"Сколько стоит?",f3a:"Зависит от модели, района и услуг. Позвоните или напишите — назовём точную цену.",f4:"А если дождь?",f4a:"Переносим время по погоде и заранее предупреждаем.",f5:"Можно в подземном паркинге?",f5a:"Да. Мы моем почти без воды, поэтому работаем и в подземных паркингах.",
 kT:"Консультация и запись",kP:"Звоните или пишите. Рады сотрудничеству с компаниями и жилыми комплексами.",fmN:"Имя",fmP:"Телефон",fmC:"Город",fmS:"Услуга",fmM:"Модель авто · пожелания",fmB:"Отправить заявку по SMS",ftA:"Районы: Пусан · Кимхэ · Янсан · Ульсан · Чханвон"},
@@ -381,7 +386,7 @@ more:"Book now →",more2:"Contact us →",price:"Pricing depends on area, vehic
 cT:"How we care",cP:"Down to the details — wheels, tires, glass and interior.",c1:"Waterless exterior wash",c1p:"We clean the paint safely with minimal water and leave the parking floor clean.",c2:"Wheel & tire care",c2p:"We remove iron fallout and brake dust and restore browned tires.",c3:"Eco interior cleaning",c3p:"Seats, mats and dashboard cleaned with gentle eco-friendly products.",
 aT:"Service areas",aP:"Based in Busan, covering nearby Gyeongnam and Ulsan. We confirm your exact address when you book.",ci1:"Busan",ci2:"Gimhae",ci3:"Yangsan",ci4:"Ulsan",ci5:"Changwon",
 bT:"Book in 3 steps",b1:"Choose a service",b1p:"Subscription, one-day wash or interior care.",b2:"Car · address · time",b2p:"Tell us the model, parking spot and preferred date and time.",b3:"Consult and visit",b3p:"We confirm price and time, then report back after the wash.",
-apT:"Meet the Hi car wash app",ap1:"Book subscription and one-day washes",ap2:"Save your cars and addresses",ap3:"Track bookings and wash history",ap4:"Share parking spot and requests",apB:"Open app · add to home screen",
+apT:"Meet the Hi car wash app",apAnd:"Download for Android",apIos:"iPhone · Add to Home Screen",apIosH:"iPhone: open the app in Safari, tap Share ⬆︎ → “Add to Home Screen”.",ap1:"Book subscription and one-day washes",ap2:"Save your cars and addresses",ap3:"Track bookings and wash history",ap4:"Share parking spot and requests",apB:"Open app · add to home screen",
 ph1:"Subscription · weekly",ph2:"One-day wash",ph3:"Interior · coating",ph4:"Send request",
 fT:"Frequently asked",f1:"Do I need to bring my car anywhere?",f1a:"No. Our detailer comes to the parking spot at your booked address. Just tell us where the car is.",f2:"Do I need to be there?",f2a:"Not for exterior washes. Interior work needs the car opened, so we agree on how during the consultation.",f3:"How much does it cost?",f3a:"It depends on the vehicle, area and services. Call or text us for an exact quote.",f4:"What if it rains?",f4a:"We reschedule around the weather and let you know in advance.",f5:"Underground parking?",f5a:"Yes. Our waterless method barely uses water, so we can work underground.",
 kT:"Consultation & booking",kP:"Call or text us anytime. Corporate and apartment partnerships are welcome.",fmN:"Name",fmP:"Phone",fmC:"City",fmS:"Service",fmM:"Car model · requests",fmB:"Send request by SMS",ftA:"Areas: Busan · Gimhae · Yangsan · Ulsan · Changwon"}};
