@@ -74,6 +74,20 @@ main{max-width:1240px;margin:0 auto;padding:18px}
 label.f{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--soft)}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 .empty{text-align:center;color:var(--soft);padding:40px 0}
+.nav2{display:flex;gap:8px;margin-bottom:14px}
+.nav2 button{border:0;border-radius:12px;padding:0 18px;min-height:44px;font-weight:700;background:var(--pane);color:var(--ink)}
+.nav2 button[aria-pressed=true]{background:var(--blue);color:#fff}
+.sg{display:grid;gap:14px}.sg h3{margin:0 0 4px;font-size:18px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.prow{display:grid;grid-template-columns:repeat(3,minmax(0,1.4fr)) minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:8px}
+.prow button{min-height:44px;border:0;border-radius:10px;background:var(--bg);color:#e5484d;font-weight:900;padding:0 14px}
+.tx{border-top:1px solid var(--line);padding-top:12px}.tx b{display:block;margin-bottom:6px}
+.tx .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chk2{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px}.chk2 input{width:22px;height:22px;min-height:0;accent-color:var(--blue)}
+.savebar{position:sticky;bottom:0;background:var(--bg);padding:12px 0;display:flex;gap:12px;align-items:center}
+.hint{color:var(--soft);font-size:13px;margin:0}
+@media(max-width:700px){.prow{grid-template-columns:1fr 1fr}.prow input:first-child{grid-column:1/-1}.tx .g3{grid-template-columns:1fr}}
+
 @media(max-width:900px){.lay{grid-template-columns:1fr}.det{position:static}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
@@ -119,7 +133,55 @@ const svc=b=>(T('svcN')[b.svc]||b.svc||'')+(b.svc==='sub'&&b.freq?' · '+(T('fre
 function setLang(l){lang=l;try{localStorage.setItem('hicar_admin_lang',l)}catch(e){}document.documentElement.lang=l;document.querySelectorAll('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));out.textContent=T('out');render()}
 document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 
-function render(){({cfg:noCfg,login,noacc,dash}[screen]||(()=>{}))()}
+function render(){({cfg:noCfg,login,noacc,dash,site:siteEdit}[screen]||(()=>{}))()}
+
+const SL={
+ru:{orders:"Заявки",site:"Настройки сайта",contacts:"Контакты",phMain:"Единый номер",phMobile:"Мобильный (SMS)",kakao:"Ссылка KakaoTalk (необязательно)",email:"Email (необязательно)",banner:"Объявление вверху сайта",bannerOn:"Показывать объявление",prices:"Цены",pricesShow:"Показывать цены на сайте и в приложении",addRow:"+ Добавить строку",pName:"Название",price:"Цена (напр. 30,000원~)",texts:"Тексты сайта",textsHint:"Пустое поле = текст по умолчанию (серым). Перенос строки — Enter.",save:"Сохранить изменения",saved:"Сохранено. Сайт и приложение уже обновились.",loading:"Загрузка…",
+f:{hT:"Главный заголовок",hP:"Подзаголовок на главной",wT:"Заголовок «О нас»",wP:"Текст «О нас»",sT:"Заголовок услуг",sP:"Описание услуг",s1:"Услуга 1 (подписка)",s2:"Услуга 2 (разовая)",s3:"Услуга 3 (салон/полировка)",s4:"Услуга 4 (компании)",price:"Примечание о ценах",aP:"Текст о районах",kP:"Текст в разделе контактов"}},
+ko:{orders:"예약",site:"사이트 설정",contacts:"연락처",phMain:"대표번호",phMobile:"휴대폰 (문자)",kakao:"카카오톡 링크 (선택)",email:"이메일 (선택)",banner:"상단 공지",bannerOn:"공지 표시",prices:"요금",pricesShow:"사이트와 앱에 요금 표시",addRow:"+ 행 추가",pName:"항목",price:"요금 (예: 30,000원~)",texts:"사이트 문구",textsHint:"비워 두면 기본 문구(회색)가 사용됩니다. 줄바꿈은 Enter.",save:"변경 사항 저장",saved:"저장되었습니다. 사이트와 앱에 바로 반영됩니다.",loading:"불러오는 중…",
+f:{hT:"메인 제목",hP:"메인 부제목",wT:"소개 제목",wP:"소개 문구",sT:"서비스 제목",sP:"서비스 설명",s1:"서비스 1 (정기 구독)",s2:"서비스 2 (원데이)",s3:"서비스 3 (실내·코팅)",s4:"서비스 4 (기업)",price:"요금 안내 문구",aP:"서비스 지역 문구",kP:"상담 문의 문구"}},
+en:{orders:"Bookings",site:"Site settings",contacts:"Contacts",phMain:"Main line",phMobile:"Mobile (SMS)",kakao:"KakaoTalk link (optional)",email:"Email (optional)",banner:"Top announcement",bannerOn:"Show announcement",prices:"Prices",pricesShow:"Show prices on site and app",addRow:"+ Add row",pName:"Item",price:"Price (e.g. 30,000원~)",texts:"Site texts",textsHint:"Empty = default text (grey). Enter makes a new line.",save:"Save changes",saved:"Saved. Site and app are updated.",loading:"Loading…",
+f:{hT:"Main headline",hP:"Main subtitle",wT:"About title",wP:"About text",sT:"Services title",sP:"Services text",s1:"Service 1 (subscription)",s2:"Service 2 (one-day)",s3:"Service 3 (interior)",s4:"Service 4 (business)",price:"Price note",aP:"Service area text",kP:"Contact section text"}}};
+const S=k=>SL[lang][k];
+let SITE=null,DEF={};
+fetch('../index.html').then(r=>r.text()).then(h=>{const d=new DOMParser().parseFromString(h,'text/html');d.querySelectorAll('[data-t]').forEach(e=>{DEF[e.dataset.t]??=e.textContent.trim()})}).catch(()=>{});
+function nav(cur){return `<div class="nav2"><button data-nav="dash" aria-pressed="${cur==='dash'}">${S('orders')}</button><button data-nav="site" aria-pressed="${cur==='site'}">${S('site')}</button></div>`}
+function bindNav(){m.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{screen=b.dataset.nav;render()})}
+async function siteEdit(){
+ if(!SITE){m.innerHTML=nav('site')+`<p class="empty">${S('loading')}</p>`;bindNav();try{SITE=await HB.getSite()}catch(e){SITE={}}if(screen!=='site')return}
+ const c=SITE;c.phones??={};c.banner??={};c.prices??={items:[]};c.prices.items??=[];c.text??={ko:{},ru:{},en:{}};
+ const v=x=>esc(x??'');
+ const keys=Object.keys(SL.ru.f);
+ m.innerHTML=nav('site')+`<form class="sg" id="sf">
+ <div class="card sg"><h3>${S('contacts')}</h3><div class="g2">
+  <label class="f">${S('phMain')}<input name="ph_main" value="${v(c.phones.main)}" placeholder="1644-1267"></label>
+  <label class="f">${S('phMobile')}<input name="ph_mobile" value="${v(c.phones.mobile)}" placeholder="010-2196-8005"></label>
+  <label class="f">${S('kakao')}<input name="kakao" value="${v(c.kakao)}" placeholder="https://pf.kakao.com/..."></label>
+  <label class="f">${S('email')}<input name="email" value="${v(c.email)}"></label></div></div>
+ <div class="card sg"><h3>${S('banner')}</h3><label class="chk2"><input type="checkbox" name="bn_on" ${c.banner.on?'checked':''}>${S('bannerOn')}</label>
+  <div class="g2">${['ko','ru','en'].map(l=>`<label class="f">${l.toUpperCase()}<textarea name="bn_${l}" rows="2">${v(c.banner[l])}</textarea></label>`).join('')}</div></div>
+ <div class="card sg"><h3>${S('prices')}</h3><label class="chk2"><input type="checkbox" name="pr_show" ${c.prices.show?'checked':''}>${S('pricesShow')}</label>
+  <div id="prows">${c.prices.items.map(prow).join('')}</div><button type="button" class="b" id="addr">${S('addRow')}</button></div>
+ <div class="card sg"><h3>${S('texts')}</h3><p class="hint">${S('textsHint')}</p>
+  ${keys.map(k=>`<div class="tx"><b>${S('f')[k]}</b><div class="g3">${['ko','ru','en'].map(l=>`<textarea name="t_${l}_${k}" rows="2" placeholder="${l.toUpperCase()}${l==='ko'&&DEF[k]?': '+v(DEF[k]):''}">${v((c.text[l]||{})[k])}</textarea>`).join('')}</div></div>`).join('')}</div>
+ <div class="savebar"><button class="b p" type="submit">${S('save')}</button><span id="sok" style="font-weight:700;color:#12b76a"></span></div></form>`;
+ bindNav();
+ const f=document.getElementById('sf');
+ document.getElementById('addr').onclick=()=>{document.getElementById('prows').insertAdjacentHTML('beforeend',prow({}));bindDel()};
+ function bindDel(){f.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>b.closest('.prow').remove())}
+ bindDel();
+ f.onsubmit=async e=>{e.preventDefault();const g=n=>(f.elements[n]?.value||'').trim();
+  const out={phones:{main:g('ph_main'),mobile:g('ph_mobile')},kakao:g('kakao'),email:g('email'),
+   banner:{on:f.elements.bn_on.checked,ko:g('bn_ko'),ru:g('bn_ru'),en:g('bn_en')},
+   prices:{show:f.elements.pr_show.checked,items:[...f.querySelectorAll('.prow')].map(r=>{const q=x=>r.querySelector(`[data-k=${x}]`).value.trim();return{ko:q('ko'),ru:q('ru'),en:q('en'),price:q('price')}}).filter(x=>x.ko||x.price)},
+   text:{ko:{},ru:{},en:{}}};
+  for(const l of ['ko','ru','en'])for(const k of keys){const x=g(`t_${l}_${k}`);if(x)out.text[l][k]=x}
+  if(out.kakao&&!/^https:\/\//.test(out.kakao))out.kakao='https://'+out.kakao.replace(/^\w+:\/\//,'');
+  const ok=document.getElementById('sok');
+  try{await HB.saveSite(out);SITE=out;ok.style.color='#12b76a';ok.textContent=S('saved')}catch(err){ok.style.color='#e5484d';ok.textContent=String(err.message||err)}};
+}
+function prow(x){const v=y=>esc(y??'');return `<div class="prow"><input data-k="ko" placeholder="${S('pName')} KO" value="${v(x.ko)}"><input data-k="ru" placeholder="RU" value="${v(x.ru)}"><input data-k="en" placeholder="EN" value="${v(x.en)}"><input data-k="price" placeholder="${S('price')}" value="${v(x.price)}"><button type="button" data-del aria-label="delete">✕</button></div>`}
+
 function noCfg(){m.innerHTML=`<div class="card login"><h1>${T('noCfg')}</h1><p>${T('noCfgP')}</p></div>`}
 let lastErr='';
 function login(){
@@ -132,12 +194,12 @@ function dash(){
  const today=day(new Date());
  const cnt=s=>rows.filter(b=>b.status===s).length;
  const vis=rows.filter(b=>(flt==='all'||b.status===flt)&&(city===''||String(b.city)===city)&&(!q||[b.name,b.phone,b.model,b.plate,b.detail,b.park,b.memo].join(' ').toLowerCase().includes(q)));
- m.innerHTML=`<div class="stats"><div><b>${cnt('new')+cnt('cancel_req')}</b><span>${T('sNew')}</span></div><div><b>${rows.filter(b=>ts(b)&&day(ts(b))===today).length}</b><span>${T('sToday')}</span></div><div><b>${cnt('confirmed')}</b><span>${T('sConf')}</span></div><div><b>${rows.length}</b><span>${T('sAll')}</span></div></div>
+ m.innerHTML=nav('dash')+`<div class="stats"><div><b>${cnt('new')+cnt('cancel_req')}</b><span>${T('sNew')}</span></div><div><b>${rows.filter(b=>ts(b)&&day(ts(b))===today).length}</b><span>${T('sToday')}</span></div><div><b>${cnt('confirmed')}</b><span>${T('sConf')}</span></div><div><b>${rows.length}</b><span>${T('sAll')}</span></div></div>
  <div class="bar">${['all',...ST].map(s=>`<button class="tab" data-f="${s}" aria-pressed="${flt===s}">${s==='all'?T('all'):T('st')[s]}<i>${s==='all'?rows.length:cnt(s)}</i></button>`).join('')}</div>
  <div class="bar"><input id="q" placeholder="${T('search')}" value="${esc(q)}"><select id="ct"><option value="">${T('allCity')}</option>${T('cities').map((c,i)=>`<option value="${i}" ${city===String(i)?'selected':''}>${c}</option>`).join('')}</select><button class="b" id="csv">${T('csv')}</button></div>
  <div class="lay"><div class="rows">${vis.length?vis.map(b=>`<button class="row ${fresh.has(b.id)?'fresh':''}" data-id="${esc(b.id)}" aria-current="${sel===b.id}"><b>${esc(b.name)} · ${esc(b.model)}</b><span class="st ${esc(b.status)}">${esc(T('st')[b.status]||b.status)}</span><small>${esc(svc(b))} · ${esc(T('cities')[b.city]??'')} ${esc(b.detail)} · ${esc(b.date)} ${esc(T('timeN')[b.time]||'')}</small></button>`).join(''):`<p class="empty">${T('none')}</p>`}</div>
  <div class="det card" id="det"></div></div>`;
- fresh.clear();
+ fresh.clear();bindNav();
  m.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{flt=b.dataset.f;dash()});
  const qi=document.getElementById('q');qi.oninput=()=>{q=qi.value.trim().toLowerCase();const p=qi.selectionStart;dash();const n=document.getElementById('q');n.focus();n.setSelectionRange(p,p)};
  document.getElementById('ct').onchange=e=>{city=e.target.value;dash()};
