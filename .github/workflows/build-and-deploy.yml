@@ -57,6 +57,11 @@ jobs:
       - name: Create Android project
         run: |
           npx cap add android
+          python3 - <<'PY'
+          p='android/app/src/main/AndroidManifest.xml';s=open(p).read()
+          f='<intent-filter><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="com.hicar.carwash" /></intent-filter>'
+          s=s.replace('</intent-filter>','</intent-filter>'+f,1);open(p,'w').write(s)
+          PY
           sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
           R=android/app/src/main/res
           for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do n=${d%%:*}; s=${d##*:}
