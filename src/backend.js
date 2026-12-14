@@ -2,7 +2,7 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth';
 import {
-  initializeFirestore, persistentLocalCache, collection, addDoc, doc, updateDoc, getDoc,
+  initializeFirestore, persistentLocalCache, collection, addDoc, doc, updateDoc, getDoc, setDoc,
   query, where, orderBy, limit, onSnapshot, serverTimestamp
 } from 'firebase/firestore';
 
@@ -58,5 +58,7 @@ if (cfg && cfg.apiKey && cfg.projectId) {
     const q = query(col, orderBy('createdAt', 'desc'), limit(500));
     return onSnapshot(q, s => cb(s.docs.map(d => ({ id: d.id, ...d.data() })), s.docChanges()), onErr);
   };
+  HB.getSite = async () => { const d = await getDoc(doc(db, 'site', 'content')); return d.exists() ? JSON.parse(d.data().json || '{}') : {}; };
+  HB.saveSite = (obj) => setDoc(doc(db, 'site', 'content'), { json: JSON.stringify(obj), updatedAt: serverTimestamp() });
   HB.update = (id, data) => updateDoc(doc(db, 'bookings', id), { ...data, updatedAt: serverTimestamp() });
 }
