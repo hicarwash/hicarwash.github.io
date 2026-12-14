@@ -86,6 +86,7 @@ label.f{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--soft)}
 .chk2{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px}.chk2 input{width:22px;height:22px;min-height:0;accent-color:var(--blue)}
 .savebar{position:sticky;bottom:0;background:var(--bg);padding:12px 0;display:flex;gap:12px;align-items:center}
 .hint{color:var(--soft);font-size:13px;margin:0}
+.ctab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;max-width:560px}.ctab b{font-size:13px;color:var(--soft)}
 @media(max-width:700px){.prow{grid-template-columns:1fr 1fr}.prow input:first-child{grid-column:1/-1}.tx .g3{grid-template-columns:1fr}}
 
 @media(max-width:900px){.lay{grid-template-columns:1fr}.det{position:static}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -136,11 +137,11 @@ document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>setLang(b.datas
 function render(){({cfg:noCfg,login,noacc,dash,site:siteEdit}[screen]||(()=>{}))()}
 
 const SL={
-ru:{orders:"Заявки",site:"Настройки сайта",contacts:"Контакты",phMain:"Единый номер",phMobile:"Мобильный (SMS)",kakao:"Ссылка KakaoTalk (необязательно)",email:"Email (необязательно)",banner:"Объявление вверху сайта",bannerOn:"Показывать объявление",prices:"Цены",pricesShow:"Показывать цены на сайте и в приложении",addRow:"+ Добавить строку",pName:"Название",price:"Цена (напр. 30,000원~)",texts:"Тексты сайта",textsHint:"Пустое поле = текст по умолчанию (серым). Перенос строки — Enter.",save:"Сохранить изменения",saved:"Сохранено. Сайт и приложение уже обновились.",loading:"Загрузка…",
+ru:{orders:"Заявки",site:"Настройки сайта",contacts:"Контакты",phMain:"Единый номер",phMobile:"Мобильный (SMS)",kakao:"Ссылка KakaoTalk (необязательно)",email:"Email (необязательно)",banner:"Объявление вверху сайта",bannerOn:"Показывать объявление",prices:"Цены",pricesShow:"Показывать цены на сайте и в приложении",addRow:"+ Добавить строку",pName:"Название",price:"Цена (напр. 30,000원~)",texts:"Тексты сайта",textsHint:"Пустое поле = текст по умолчанию (серым). Перенос строки — Enter.",save:"Сохранить изменения",saved:"Сохранено. Сайт и приложение уже обновились.",loading:"Загрузка…",calc:"Калькулятор цен в приложении",calcOn:"Включить калькулятор (клиент видит примерную цену при записи)",calcHint:"Цены в вонах, только цифры. Это цена разовой мойки кузова; салон — доплата. Пустое поле = 0.",szH:"Размер авто",extH:"Кузов",intH:"+ Салон",subDisc:"Скидка за подписку, % (с каждой мойки)",cityFee:"Доплата за выезд по городам",extras:"Дополнительные услуги",est:"Расчёт",estPer:"за мойку",estMonth:"в месяц",
 f:{hT:"Главный заголовок",hP:"Подзаголовок на главной",wT:"Заголовок «О нас»",wP:"Текст «О нас»",sT:"Заголовок услуг",sP:"Описание услуг",s1:"Услуга 1 (подписка)",s2:"Услуга 2 (разовая)",s3:"Услуга 3 (салон/полировка)",s4:"Услуга 4 (компании)",price:"Примечание о ценах",aP:"Текст о районах",kP:"Текст в разделе контактов"}},
-ko:{orders:"예약",site:"사이트 설정",contacts:"연락처",phMain:"대표번호",phMobile:"휴대폰 (문자)",kakao:"카카오톡 링크 (선택)",email:"이메일 (선택)",banner:"상단 공지",bannerOn:"공지 표시",prices:"요금",pricesShow:"사이트와 앱에 요금 표시",addRow:"+ 행 추가",pName:"항목",price:"요금 (예: 30,000원~)",texts:"사이트 문구",textsHint:"비워 두면 기본 문구(회색)가 사용됩니다. 줄바꿈은 Enter.",save:"변경 사항 저장",saved:"저장되었습니다. 사이트와 앱에 바로 반영됩니다.",loading:"불러오는 중…",
+ko:{orders:"예약",site:"사이트 설정",contacts:"연락처",phMain:"대표번호",phMobile:"휴대폰 (문자)",kakao:"카카오톡 링크 (선택)",email:"이메일 (선택)",banner:"상단 공지",bannerOn:"공지 표시",prices:"요금",pricesShow:"사이트와 앱에 요금 표시",addRow:"+ 행 추가",pName:"항목",price:"요금 (예: 30,000원~)",texts:"사이트 문구",textsHint:"비워 두면 기본 문구(회색)가 사용됩니다. 줄바꿈은 Enter.",save:"변경 사항 저장",saved:"저장되었습니다. 사이트와 앱에 바로 반영됩니다.",loading:"불러오는 중…",calc:"앱 요금 계산기",calcOn:"계산기 사용 (예약 시 고객에게 예상 금액 표시)",calcHint:"원 단위 숫자만 입력. 외부 1회 세차 요금, 실내는 추가 요금. 빈칸 = 0.",szH:"차량 크기",extH:"외부",intH:"+ 실내",subDisc:"정기 구독 할인 % (회당)",cityFee:"지역별 출장비",extras:"추가 서비스",est:"예상 금액",estPer:"1회",estMonth:"월",
 f:{hT:"메인 제목",hP:"메인 부제목",wT:"소개 제목",wP:"소개 문구",sT:"서비스 제목",sP:"서비스 설명",s1:"서비스 1 (정기 구독)",s2:"서비스 2 (원데이)",s3:"서비스 3 (실내·코팅)",s4:"서비스 4 (기업)",price:"요금 안내 문구",aP:"서비스 지역 문구",kP:"상담 문의 문구"}},
-en:{orders:"Bookings",site:"Site settings",contacts:"Contacts",phMain:"Main line",phMobile:"Mobile (SMS)",kakao:"KakaoTalk link (optional)",email:"Email (optional)",banner:"Top announcement",bannerOn:"Show announcement",prices:"Prices",pricesShow:"Show prices on site and app",addRow:"+ Add row",pName:"Item",price:"Price (e.g. 30,000원~)",texts:"Site texts",textsHint:"Empty = default text (grey). Enter makes a new line.",save:"Save changes",saved:"Saved. Site and app are updated.",loading:"Loading…",
+en:{orders:"Bookings",site:"Site settings",contacts:"Contacts",phMain:"Main line",phMobile:"Mobile (SMS)",kakao:"KakaoTalk link (optional)",email:"Email (optional)",banner:"Top announcement",bannerOn:"Show announcement",prices:"Prices",pricesShow:"Show prices on site and app",addRow:"+ Add row",pName:"Item",price:"Price (e.g. 30,000원~)",texts:"Site texts",textsHint:"Empty = default text (grey). Enter makes a new line.",save:"Save changes",saved:"Saved. Site and app are updated.",loading:"Loading…",calc:"App price calculator",calcOn:"Enable calculator (customer sees an estimate when booking)",calcHint:"Numbers in KRW only. One-time exterior wash; interior is an add-on. Empty = 0.",szH:"Car size",extH:"Exterior",intH:"+ Interior",subDisc:"Subscription discount % (per wash)",cityFee:"Travel fee by city",extras:"Extra services",est:"Estimate",estPer:"per wash",estMonth:"per month",
 f:{hT:"Main headline",hP:"Main subtitle",wT:"About title",wP:"About text",sT:"Services title",sP:"Services text",s1:"Service 1 (subscription)",s2:"Service 2 (one-day)",s3:"Service 3 (interior)",s4:"Service 4 (business)",price:"Price note",aP:"Service area text",kP:"Contact section text"}}};
 const S=k=>SL[lang][k];
 let SITE=null,DEF={};
@@ -149,7 +150,7 @@ function nav(cur){return `<div class="nav2"><button data-nav="dash" aria-pressed
 function bindNav(){m.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{screen=b.dataset.nav;render()})}
 async function siteEdit(){
  if(!SITE){m.innerHTML=nav('site')+`<p class="empty">${S('loading')}</p>`;bindNav();try{SITE=await HB.getSite()}catch(e){SITE={}}if(screen!=='site')return}
- const c=SITE;c.phones??={};c.banner??={};c.prices??={items:[]};c.prices.items??=[];c.text??={ko:{},ru:{},en:{}};
+ const c=SITE;c.calc??={};c.calc.base??={};c.calc.interior??={};c.calc.cityFee??=[];c.calc.extras??=[];c.phones??={};c.banner??={};c.prices??={items:[]};c.prices.items??=[];c.text??={ko:{},ru:{},en:{}};
  const v=x=>esc(x??'');
  const keys=Object.keys(SL.ru.f);
  m.innerHTML=nav('site')+`<form class="sg" id="sf">
@@ -162,18 +163,25 @@ async function siteEdit(){
   <div class="g2">${['ko','ru','en'].map(l=>`<label class="f">${l.toUpperCase()}<textarea name="bn_${l}" rows="2">${v(c.banner[l])}</textarea></label>`).join('')}</div></div>
  <div class="card sg"><h3>${S('prices')}</h3><label class="chk2"><input type="checkbox" name="pr_show" ${c.prices.show?'checked':''}>${S('pricesShow')}</label>
   <div id="prows">${c.prices.items.map(prow).join('')}</div><button type="button" class="b" id="addr">${S('addRow')}</button></div>
+ <div class="card sg"><h3>${S('calc')}</h3><label class="chk2"><input type="checkbox" name="c_on" ${c.calc.on?'checked':''}>${S('calcOn')}</label><p class="hint">${S('calcHint')}</p>
+  <div class="ctab"><b>${S('szH')}</b><b>${S('extH')}</b><b>${S('intH')}</b>${['sz1','sz2','sz3','sz4'].map(z=>`<span>${T('sizeN')[z]}</span><input inputmode="numeric" name="cb_${z}" value="${v(c.calc.base[z])}" placeholder="30000"><input inputmode="numeric" name="ci_${z}" value="${v(c.calc.interior[z])}" placeholder="15000">`).join('')}</div>
+  <label class="f" style="max-width:320px">${S('subDisc')}<input inputmode="numeric" name="c_disc" value="${v(c.calc.subDisc)}" placeholder="10"></label>
+  <b>${S('cityFee')}</b><div class="g2">${T('cities').map((n,i)=>`<label class="f">${n}<input inputmode="numeric" name="cf_${i}" value="${v(c.calc.cityFee[i])}" placeholder="0"></label>`).join('')}</div>
+  <b>${S('extras')}</b><div id="xrows">${c.calc.extras.map(prow).join('')}</div><button type="button" class="b" id="addx">${S('addRow')}</button></div>
  <div class="card sg"><h3>${S('texts')}</h3><p class="hint">${S('textsHint')}</p>
   ${keys.map(k=>`<div class="tx"><b>${S('f')[k]}</b><div class="g3">${['ko','ru','en'].map(l=>`<textarea name="t_${l}_${k}" rows="2" placeholder="${l.toUpperCase()}${l==='ko'&&DEF[k]?': '+v(DEF[k]):''}">${v((c.text[l]||{})[k])}</textarea>`).join('')}</div></div>`).join('')}</div>
  <div class="savebar"><button class="b p" type="submit">${S('save')}</button><span id="sok" style="font-weight:700;color:#12b76a"></span></div></form>`;
  bindNav();
  const f=document.getElementById('sf');
  document.getElementById('addr').onclick=()=>{document.getElementById('prows').insertAdjacentHTML('beforeend',prow({}));bindDel()};
+ document.getElementById('addx').onclick=()=>{document.getElementById('xrows').insertAdjacentHTML('beforeend',prow({}));bindDel()};
  function bindDel(){f.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>b.closest('.prow').remove())}
  bindDel();
  f.onsubmit=async e=>{e.preventDefault();const g=n=>(f.elements[n]?.value||'').trim();
   const out={phones:{main:g('ph_main'),mobile:g('ph_mobile')},kakao:g('kakao'),email:g('email'),
    banner:{on:f.elements.bn_on.checked,ko:g('bn_ko'),ru:g('bn_ru'),en:g('bn_en')},
-   prices:{show:f.elements.pr_show.checked,items:[...f.querySelectorAll('.prow')].map(r=>{const q=x=>r.querySelector(`[data-k=${x}]`).value.trim();return{ko:q('ko'),ru:q('ru'),en:q('en'),price:q('price')}}).filter(x=>x.ko||x.price)},
+   prices:{show:f.elements.pr_show.checked,items:[...f.querySelectorAll('#prows .prow')].map(r=>{const q=x=>r.querySelector(`[data-k=${x}]`).value.trim();return{ko:q('ko'),ru:q('ru'),en:q('en'),price:q('price')}}).filter(x=>x.ko||x.price)},
+   calc:(()=>{const n=x=>{const y=parseInt(String(g(x)).replace(/[^0-9]/g,''),10);return isNaN(y)?0:y};const sz=['sz1','sz2','sz3','sz4'];return{on:f.elements.c_on.checked,base:Object.fromEntries(sz.map(z=>[z,n('cb_'+z)])),interior:Object.fromEntries(sz.map(z=>[z,n('ci_'+z)])),subDisc:Math.min(90,n('c_disc')),cityFee:[0,1,2,3,4].map(i=>n('cf_'+i)),extras:[...f.querySelectorAll('#xrows .prow')].map(r=>{const q=x=>r.querySelector(`[data-k=${x}]`).value.trim();return{ko:q('ko'),ru:q('ru'),en:q('en'),price:parseInt(q('price').replace(/[^0-9]/g,''),10)||0}}).filter(x=>x.ko)}})(),
    text:{ko:{},ru:{},en:{}}};
   for(const l of ['ko','ru','en'])for(const k of keys){const x=g(`t_${l}_${k}`);if(x)out.text[l][k]=x}
   if(out.kakao&&!/^https:\/\//.test(out.kakao))out.kakao='https://'+out.kakao.replace(/^\w+:\/\//,'');
@@ -213,10 +221,10 @@ function detail(){
  const tel=String(b.phone||'').replace(/[^0-9+]/g,'');
  const smsBody=`${T('smsTpl')}\n${svc(b)}\n${b.schedule||b.date}${b.price?'\n'+b.price:''}\n1644-1267`;
  d.innerHTML=`<h2>${esc(b.name)} · ${esc(b.phone)}</h2>
- <dl class="kv"><dt>${T('svc')}</dt><dd>${esc(svc(b))}</dd><dt>${T('car')}</dt><dd>${esc(b.model)} ${esc(b.plate)} · ${esc(T('sizeN')[b.size]||'')}</dd><dt>${T('addr')}</dt><dd>${esc(T('cities')[b.city]??'')} ${esc(b.detail)}</dd><dt>${T('park')}</dt><dd>${esc(b.park||'—')}</dd><dt>${T('when')}</dt><dd>${esc(b.date)} · ${esc(T('timeN')[b.time]||'')}</dd><dt>${T('memo')}</dt><dd>${esc(b.memo||'—')}</dd><dt>${T('created')}</dt><dd>${esc(ts(b)?ts(b).toLocaleString():'')} · ${esc(b.lang||'')}</dd></dl>
+ <dl class="kv"><dt>${T('svc')}</dt><dd>${esc(svc(b))}</dd><dt>${T('car')}</dt><dd>${esc(b.model)} ${esc(b.plate)} · ${esc(T('sizeN')[b.size]||'')}</dd><dt>${T('addr')}</dt><dd>${esc(T('cities')[b.city]??'')} ${esc(b.detail)}</dd><dt>${T('park')}</dt><dd>${esc(b.park||'—')}</dd><dt>${T('when')}</dt><dd>${esc(b.date)} · ${esc(T('timeN')[b.time]||'')}</dd>${b.extraNames&&b.extraNames.length?`<dt>${S('extras')}</dt><dd>${esc(b.extraNames.join(', '))}</dd>`:''}${b.est&&b.est.per?`<dt>${S('est')}</dt><dd><b>${Number(b.est.per).toLocaleString('ko-KR')}원</b> ${S('estPer')}${b.est.month?` · <b>${Number(b.est.month).toLocaleString('ko-KR')}원</b> ${S('estMonth')}`:''}</dd>`:''}<dt>${T('memo')}</dt><dd>${esc(b.memo||'—')}</dd><dt>${T('created')}</dt><dd>${esc(ts(b)?ts(b).toLocaleString():'')} · ${esc(b.lang||'')}</dd></dl>
  <div><p class="f" style="margin:0 0 6px;font-weight:700;color:var(--soft);font-size:13px">${T('status')}</p><div class="sts">${ST.map(s=>`<button data-s="${s}" aria-pressed="${b.status===s}">${T('st')[s]}</button>`).join('')}</div></div>
  <label class="f">${T('sched')}<input id="sc" value="${esc(b.schedule||'')}" placeholder="2026-12-20 10:00"></label>
- <label class="f">${T('price')}<input id="pr" value="${esc(b.price||'')}" placeholder="₩"></label>
+ <label class="f">${T('price')}<input id="pr" value="${esc(b.price||(b.est&&b.est.per?Number(b.est.per).toLocaleString('ko-KR')+'원'+(b.est.month?' / 월 '+Number(b.est.month).toLocaleString('ko-KR')+'원':''):''))}" placeholder="₩"></label>
  <label class="f">${T('note')}<textarea id="nt" rows="2">${esc(b.adminNote||'')}</textarea></label>
  <div class="acts"><button class="b p" id="sv">${T('save')}</button><a class="b" href="tel:${esc(tel)}">${T('call')}</a><a class="b y" href="sms:${esc(tel)}?body=${encodeURIComponent(smsBody)}">${T('sms')}</a><span id="ok" style="align-self:center;color:#12b76a;font-weight:700"></span></div>`;
  let pend=b.status;
