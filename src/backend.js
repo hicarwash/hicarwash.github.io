@@ -30,7 +30,7 @@ if (cfg && cfg.apiKey && cfg.projectId) {
     if (!auth.currentUser) await signInAnonymously(auth);
     return ready;
   };
-  const FIELDS = ['svc','freq','int','model','plate','size','city','detail','park','date','time','name','phone','memo','lang','pushToken'];
+  const FIELDS = ['svc','freq','int','model','plate','size','city','detail','park','date','time','name','phone','memo','lang','pushToken','extraNames','est'];
   HB.submit = async (b) => {
     const u = await HB.startCustomer();
     const data = { uid: u.uid, status: 'new', createdAt: serverTimestamp() };
