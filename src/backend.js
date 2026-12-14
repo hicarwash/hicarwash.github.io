@@ -1,6 +1,6 @@
 // Hi car wash — Firebase backend (bundled to web/app/hicar-fb.js as window.HB)
 import { initializeApp } from 'firebase/app';
-import { getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged, GoogleAuthProvider, linkWithPopup, signInWithPopup, signInWithCredential } from 'firebase/auth';
+import { getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged, GoogleAuthProvider, linkWithPopup, signInWithPopup, signInWithCredential, linkWithCredential } from 'firebase/auth';
 import {
   initializeFirestore, persistentLocalCache, collection, addDoc, doc, updateDoc, getDoc, setDoc,
   query, where, orderBy, limit, onSnapshot, serverTimestamp
@@ -69,6 +69,23 @@ if (cfg && cfg.apiKey && cfg.projectId) {
       }
     }
     return (await signInWithPopup(auth, p)).user;
+  };
+  // APK: Google sign-in happens in Chrome, the ID token comes back to the app
+  HB.googleIdToken = async () => {
+    const p = new GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
+    const r = await signInWithPopup(auth, p);
+    const c = GoogleAuthProvider.credentialFromResult(r);
+    return c && c.idToken;
+  };
+  HB.googleWithIdToken = async (idToken) => {
+    await auth.authStateReady();
+    const cred = GoogleAuthProvider.credential(idToken);
+    const cur = auth.currentUser;
+    if (cur && cur.isAnonymous) {
+      try { return (await linkWithCredential(cur, cred)).user; }
+      catch (e) { if (e.code !== 'auth/credential-already-in-use' && e.code !== 'auth/email-already-in-use') throw e; }
+    }
+    return (await signInWithCredential(auth, cred)).user;
   };
   HB.customerLogout = async () => { await signOut(auth); await signInAnonymously(auth); };
   HB.getProfile = async () => { const u = auth.currentUser; if (!u || u.isAnonymous) return null; const d = await getDoc(doc(db, 'users', u.uid)); return d.exists() ? d.data() : {}; };
