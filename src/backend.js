@@ -26,10 +26,14 @@ if (cfg && cfg.apiKey && cfg.projectId) {
   HB.user = () => auth.currentUser;
 
   // ---------- customer ----------
-  HB.startCustomer = async () => {
+  // wait until Firebase has restored the saved session (Google or anonymous),
+  // only then create an anonymous user if there is none
+  let starting = null;
+  HB.startCustomer = () => (starting ??= (async () => {
+    await auth.authStateReady();
     if (!auth.currentUser) await signInAnonymously(auth);
-    return ready;
-  };
+    return auth.currentUser;
+  })().finally(() => { starting = null; }));
   const FIELDS = ['svc','freq','int','model','plate','size','city','detail','park','date','time','name','phone','memo','lang','pushToken','extraNames','est'];
   HB.submit = async (b) => {
     // sign in (retry once on a slow network)
