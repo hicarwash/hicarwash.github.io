@@ -37,6 +37,10 @@ service cloud.firestore {
     }
 
     // содержимое сайта (цены, телефоны, тексты): читают все, меняют только админы
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
     match /site/{id} {
       allow read: if true;
       allow write: if isAdmin() && request.resource.data.json is string && request.resource.data.json.size() < 60000;
