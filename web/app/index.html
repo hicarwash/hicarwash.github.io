@@ -106,11 +106,11 @@ main{padding:16px}
 <div id="toast" role="status"></div>
 <nav class="tabs" aria-label="tabs"><div id="tabs"></div></nav>
 
-<script src="firebase-config.js"></script>
-<script src="hicar-fb.js"></script>
+<script src="firebase-config.js?v=20261214b"></script>
+<script src="hicar-fb.js?v=20261214b"></script>
 <script>
 {
-let USER=null;function pushProfile(){if(HB.on&&USER&&!USER.isAnonymous&&HB.saveProfile){const me=ls.get('me',{});HB.saveProfile({cars:ls.get('cars',[]),addrs:ls.get('addrs',[]),name:me.name||'',phone:me.phone||''}).catch(e=>console.warn(e))}}
+let USER=null,AUTHREADY=false;function pushProfile(){if(HB.on&&USER&&!USER.isAnonymous&&HB.saveProfile){const me=ls.get('me',{});HB.saveProfile({cars:ls.get('cars',[]),addrs:ls.get('addrs',[]),name:me.name||'',phone:me.phone||''}).catch(e=>console.warn(e))}}
 const OFFICIAL=/(^|\.)hicarwash\.github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 let PHD={main:'1644-1267',mobile:'010-2196-8005'},SITE=null;const dig=v=>v.replace(/[^0-9+]/g,'');let PH1=dig(PHD.mobile),PH2=dig(PHD.main);
 const L={
@@ -273,7 +273,7 @@ function list(){
 function my(){
  const cars=ls.get('cars',[]),addrs=ls.get('addrs',[]);
  const logged=USER&&!USER.isAnonymous;
- const acc=!HB.on?'':logged?`<div class="pane acc"><div class="av">${esc((USER.displayName||USER.email||'?')[0].toUpperCase())}</div><div style="flex:1;min-width:0"><b>${esc(USER.displayName||'')}</b><br><small>${esc(USER.email||'')}</small></div><button class="b g s" id="lo">${T('logout')}</button></div>`
+ const acc=!HB.on?'':!AUTHREADY?`<div class="pane"><p class="note" style="margin:0">…</p></div>`:logged?`<div class="pane acc"><div class="av">${esc((USER.displayName||USER.email||'?')[0].toUpperCase())}</div><div style="flex:1;min-width:0"><b>${esc(USER.displayName||'')}</b><br><small>${esc(USER.email||'')}</small></div><button class="b g s" id="lo">${T('logout')}</button></div>`
   :`<div class="pane"><h3>${T('accT')}</h3><p class="note" style="margin:0 0 12px">${T('accP')}</p>${window.Capacitor?`<p class="note">${T('apkNote')}</p>`:OFFICIAL?`<button class="b gbtn" id="gl"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.4 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>${T('google')}</button>`:''}<p class="note" id="lerr" style="color:#e5484d"></p></div>`;
  view.innerHTML=acc+`<div class="pane"><h3>${T('myCars')}</h3>${cars.length?cars.map((c,i)=>`<div class="bk"><div class="r"><span>${esc(c.model)} ${esc(c.plate)}</span><button class="b g s" data-dc="${i}">${T('del')}</button></div></div>`).join(''):`<p class="note">—</p>`}</div>
  <div class="pane"><h3>${T('myAddr')}</h3>${addrs.length?addrs.map((a,i)=>`<div class="bk"><div class="r"><span>${esc(T('cities')[a.city])} ${esc(a.detail)}</span><button class="b g s" data-da="${i}">${T('del')}</button></div></div>`).join(''):`<p class="note">—</p>`}</div>
@@ -313,7 +313,7 @@ if(HB.on){
   cloud=arr;if(location.hash==='#list')list();if(location.hash==='#noti')noti();badge();
  },err=>console.warn(err)).then(u=>{unw=u}).catch(err=>console.warn(err))};
  startWatch();
- HB.onUser(async u=>{USER=u;if(!u)return;if(u.uid!==lastUid){if(lastUid)startWatch();lastUid=u.uid}
+ HB.onUser(async u=>{USER=u;const first=!AUTHREADY;AUTHREADY=true;if(first&&location.hash==='#my')route();if(!u)return;if(u.uid!==lastUid){if(lastUid)startWatch();lastUid=u.uid}
   if(!u.isAnonymous){try{const pr=await HB.getProfile()||{};const mg=(a,b,key)=>{const out=[...(a||[])];(b||[]).forEach(x=>{if(!out.some(y=>key(y)===key(x)))out.push(x)});return out.slice(0,10)};
    const cars=mg(pr.cars,ls.get('cars',[]),c=>c.model+'|'+c.plate),addrs=mg(pr.addrs,ls.get('addrs',[]),a=>a.city+'|'+a.detail);ls.set('cars',cars);ls.set('addrs',addrs);
    const me=ls.get('me',{});const nm=me.name||pr.name||u.displayName||'',ph=me.phone||pr.phone||'';ls.set('me',{name:nm,phone:ph});pushProfile()}catch(e){console.warn(e)}}
