@@ -85,6 +85,9 @@ main{padding:16px}
 .est{border:2px solid var(--blue)}.tot{display:flex;justify-content:space-between;font-weight:900;font-size:18px;padding:10px 0 0}.tot b{color:var(--blue)}
 .acc{display:flex;align-items:center;gap:12px}.av{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;flex:none}
 .gbtn{background:#fff;color:#1f1f1f;border:1px solid #dadce0}
+.bell{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#ffffff22}
+#bdg{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;border-radius:9px;background:#e5484d;color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center;padding:0 4px}
+.nt{border-left:4px solid var(--blue);padding:10px 12px;margin-bottom:10px;background:var(--bg);border-radius:10px}.nt.new{border-color:var(--sun)}.nt small{color:var(--soft)}
 .tabs{position:fixed;bottom:0;left:0;right:0;background:var(--pane);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 .tabs div{display:flex;max-width:520px;width:100%}
 .tabs a{flex:1;display:grid;justify-items:center;gap:2px;padding:10px 0;font-size:11px;font-weight:700;color:var(--soft);text-decoration:none;min-height:60px}
@@ -95,6 +98,7 @@ main{padding:16px}
  <div class="top">
   <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#fff"/><path d="M29 7c3 4.2 4.5 7 4.5 9a4.5 4.5 0 0 1-9 0c0-2 1.5-4.8 4.5-9z" fill="#ffd60a"/><text x="6" y="30" font-family="Noto Sans,Arial" font-weight="900" font-size="17" fill="#1747ff">Hi</text></svg>
   <div class="t" id="title">Hi car wash</div>
+  <a href="#noti" class="bell" id="bell" aria-label="notifications"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span id="bdg" hidden></span></a>
   <div class="lg" role="group" aria-label="Language"><button data-l="ko">KO</button><button data-l="ru">RU</button><button data-l="en">EN</button></div>
  </div>
  <main id="view"></main>
@@ -110,7 +114,7 @@ let USER=null;function pushProfile(){if(HB.on&&USER&&!USER.isAnonymous&&HB.saveP
 const OFFICIAL=/(^|\.)hicarwash\.github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 let PHD={main:'1644-1267',mobile:'010-2196-8005'},SITE=null;const dig=v=>v.replace(/[^0-9+]/g,'');let PH1=dig(PHD.mobile),PH2=dig(PHD.main);
 const L={
-ko:{prices:"요금 안내",accT:"계정",accP:"로그인하면 예약 내역, 차량, 주소가 모든 기기에 저장됩니다. 로그인 없이도 예약할 수 있습니다.",google:"Google로 로그인",logout:"로그아웃",apkNote:"앱(APK)에서는 Google 로그인이 아직 지원되지 않습니다. hicarwash.github.io/app 에서 로그인하세요.",loginErr:"로그인에 실패했습니다. 다시 시도해 주세요.",extrasT:"추가 서비스",estT:"예상 금액",cBase:"기본 세차",cTrip:"출장비",cDisc:"정기 구독 할인",perWash:"1회 금액",perMonth:"월 금액",timesU:"회",estNote:"차량 상태 확인 후 최종 금액이 확정됩니다.",consult:"이 서비스는 상담 후 견적을 안내해 드립니다.",won:"원",st_new:"접수",st_confirmed:"예약 확정",st_progress:"세차 중",st_done:"세차 완료",st_cancel_req:"취소 요청",st_cancelled:"취소됨",sched:"확정 일정",priceL:"요금",adminNote:"안내",sending:"보내는 중…",netErr:"서버 연결에 실패했습니다. 문자로 보내 주세요.",previewErr:"미리보기 화면에서는 예약이 전송되지 않습니다. 실제 사이트에서 예약해 주세요:",pendingP:"인터넷이 느립니다. 예약은 저장되었고 연결되면 자동으로 전송됩니다. 앱을 닫지 마세요.",okT2:"예약이 접수되었습니다",okP2:"상담원이 확인 후 일정과 요금을 확정해 드립니다. 진행 상황은 예약 내역에서 실시간으로 확인하세요.",upd:"예약 상태가 변경되었습니다",home:"홈",book:"예약",list:"예약 내역",my:"마이",heroT:"주차된 그 자리에서 깨끗하게",heroP:"부산 · 김해 · 양산 · 울산 · 창원 출장세차",bookNow:"세차 예약하기",
+ko:{prices:"요금 안내",notiT:"알림",notiNone:"새 알림이 없습니다",notiAllow:"알림 허용",notiAllowP:"휴대폰 알림을 허용하면 예약 확정과 세차 완료를 바로 알려 드립니다.",accT:"계정",accP:"로그인하면 예약 내역, 차량, 주소가 모든 기기에 저장됩니다. 로그인 없이도 예약할 수 있습니다.",google:"Google로 로그인",logout:"로그아웃",apkNote:"앱(APK)에서는 Google 로그인이 아직 지원되지 않습니다. hicarwash.github.io/app 에서 로그인하세요.",loginErr:"로그인에 실패했습니다. 다시 시도해 주세요.",extrasT:"추가 서비스",estT:"예상 금액",cBase:"기본 세차",cTrip:"출장비",cDisc:"정기 구독 할인",perWash:"1회 금액",perMonth:"월 금액",timesU:"회",estNote:"차량 상태 확인 후 최종 금액이 확정됩니다.",consult:"이 서비스는 상담 후 견적을 안내해 드립니다.",won:"원",st_new:"접수",st_confirmed:"예약 확정",st_progress:"세차 중",st_done:"세차 완료",st_cancel_req:"취소 요청",st_cancelled:"취소됨",sched:"확정 일정",priceL:"요금",adminNote:"안내",sending:"보내는 중…",netErr:"서버 연결에 실패했습니다. 문자로 보내 주세요.",previewErr:"미리보기 화면에서는 예약이 전송되지 않습니다. 실제 사이트에서 예약해 주세요:",pendingP:"인터넷이 느립니다. 예약은 저장되었고 연결되면 자동으로 전송됩니다. 앱을 닫지 마세요.",okT2:"예약이 접수되었습니다",okP2:"상담원이 확인 후 일정과 요금을 확정해 드립니다. 진행 상황은 예약 내역에서 실시간으로 확인하세요.",upd:"예약 상태가 변경되었습니다",home:"홈",book:"예약",list:"예약 내역",my:"마이",heroT:"주차된 그 자리에서 깨끗하게",heroP:"부산 · 김해 · 양산 · 울산 · 창원 출장세차",bookNow:"세차 예약하기",
 svc:"서비스",sub:"정기 구독 세차",subD:"원하는 주기로 정기 방문",one:"원데이 출장세차",oneD:"원하는 날 1회 외부+실내",pre:"실내 케어 · 광택 코팅",preD:"실내 클리닝, 광택, 코팅",biz:"기업 · 제휴 세차",bizD:"법인 차량, 아파트 제휴",
 freq:"방문 주기",w1:"주 1회",w2:"주 2회",w3:"주 3회",m2:"월 2회",interior:"실내 청소 추가",
 car:"차량 정보",model:"차종 (예: 쏘나타, 그랜저)",plate:"차량 번호",size:"차량 크기",sz1:"경·소형",sz2:"중형",sz3:"대형",sz4:"SUV·승합",
@@ -120,9 +124,9 @@ me:"연락처",name:"이름",phone:"휴대폰 번호",memo:"요청 사항",send:
 saved:"저장된 정보",req:"필수 항목을 입력해 주세요",okT:"예약 요청이 저장되었습니다",okP:"아래 버튼으로 문자를 보내 주시면 상담원이 일정과 요금을 확인해 연락드립니다.",sms:"문자로 보내기",call:"전화하기",
 none:"아직 예약이 없습니다",s_req:"접수",s_cx:"취소 요청",cancel:"취소 요청",again:"다시 예약",
 lang:"언어",contact:"고객센터",myCars:"내 차량",myAddr:"자주 쓰는 주소",del:"삭제",web:"웹사이트",area:"서비스 지역",areaV:"부산 · 김해 · 양산 · 울산 · 창원",
-notice:"알림",noticeV:"예약 확정과 세차 완료 소식은 문자로 알려 드립니다.",install:"홈 화면에 추가",
+notice:"알림",noticeV:"예약 확정, 세차 시작·완료 소식은 앱 알림(상단 종 아이콘)으로 알려 드립니다.",install:"홈 화면에 추가",
 q1:"정기 구독",q2:"원데이",q3:"실내 · 코팅",q4:"기업 문의",cities:["부산","김해","양산","울산","창원"],cxMsg:"예약 취소 요청"},
-ru:{prices:"Цены",accT:"Аккаунт",accP:"Войдите, чтобы записи, машины и адреса сохранялись на всех устройствах. Записаться можно и без входа.",google:"Войти через Google",logout:"Выйти",apkNote:"В APK-версии вход через Google пока недоступен. Войдите на hicarwash.github.io/app.",loginErr:"Не удалось войти. Попробуйте ещё раз.",extrasT:"Доп. услуги",estT:"Примерная стоимость",cBase:"Мойка",cTrip:"Выезд",cDisc:"Скидка подписки",perWash:"За 1 мойку",perMonth:"В месяц",timesU:"раз",estNote:"Итоговая цена подтверждается после осмотра машины.",consult:"Цену на эту услугу сообщим после консультации.",won:"₩",st_new:"Принята",st_confirmed:"Подтверждена",st_progress:"Идёт мойка",st_done:"Готово",st_cancel_req:"Запрос отмены",st_cancelled:"Отменена",sched:"Подтверждённое время",priceL:"Цена",adminNote:"Комментарий",sending:"Отправляем…",netErr:"Не удалось связаться с сервером. Отправьте заявку по SMS.",previewErr:"Это предпросмотр — отсюда заявки не отправляются. Оформите запись на рабочем сайте:",pendingP:"Медленный интернет. Заявка сохранена и отправится автоматически, когда появится связь. Не закрывайте приложение.",okT2:"Заявка принята",okP2:"Менеджер проверит и подтвердит время и цену. Статус обновляется в «Моих записях» в реальном времени.",upd:"Статус записи изменился",home:"Главная",book:"Запись",list:"Мои записи",my:"Профиль",heroT:"Чистая машина прямо на парковке",heroP:"Выездная мойка: Пусан · Кимхэ · Янсан · Ульсан · Чханвон",bookNow:"Записаться на мойку",
+ru:{prices:"Цены",notiT:"Уведомления",notiNone:"Новых уведомлений нет",notiAllow:"Разрешить уведомления",notiAllowP:"Разрешите уведомления на телефоне — сообщим о подтверждении и окончании мойки сразу.",accT:"Аккаунт",accP:"Войдите, чтобы записи, машины и адреса сохранялись на всех устройствах. Записаться можно и без входа.",google:"Войти через Google",logout:"Выйти",apkNote:"В APK-версии вход через Google пока недоступен. Войдите на hicarwash.github.io/app.",loginErr:"Не удалось войти. Попробуйте ещё раз.",extrasT:"Доп. услуги",estT:"Примерная стоимость",cBase:"Мойка",cTrip:"Выезд",cDisc:"Скидка подписки",perWash:"За 1 мойку",perMonth:"В месяц",timesU:"раз",estNote:"Итоговая цена подтверждается после осмотра машины.",consult:"Цену на эту услугу сообщим после консультации.",won:"₩",st_new:"Принята",st_confirmed:"Подтверждена",st_progress:"Идёт мойка",st_done:"Готово",st_cancel_req:"Запрос отмены",st_cancelled:"Отменена",sched:"Подтверждённое время",priceL:"Цена",adminNote:"Комментарий",sending:"Отправляем…",netErr:"Не удалось связаться с сервером. Отправьте заявку по SMS.",previewErr:"Это предпросмотр — отсюда заявки не отправляются. Оформите запись на рабочем сайте:",pendingP:"Медленный интернет. Заявка сохранена и отправится автоматически, когда появится связь. Не закрывайте приложение.",okT2:"Заявка принята",okP2:"Менеджер проверит и подтвердит время и цену. Статус обновляется в «Моих записях» в реальном времени.",upd:"Статус записи изменился",home:"Главная",book:"Запись",list:"Мои записи",my:"Профиль",heroT:"Чистая машина прямо на парковке",heroP:"Выездная мойка: Пусан · Кимхэ · Янсан · Ульсан · Чханвон",bookNow:"Записаться на мойку",
 svc:"Услуга",sub:"Мойка по подписке",subD:"Регулярные выезды по графику",one:"Разовая выездная мойка",oneD:"Один раз: кузов + салон",pre:"Салон · полировка",preD:"Химчистка, полировка, покрытие",biz:"Для компаний",bizD:"Автопарки, жилые комплексы",
 freq:"Как часто",w1:"1 раз в неделю",w2:"2 раза в неделю",w3:"3 раза в неделю",m2:"2 раза в месяц",interior:"Добавить уборку салона",
 car:"Автомобиль",model:"Модель (напр. Sonata, Grandeur)",plate:"Госномер",size:"Размер",sz1:"Малый",sz2:"Средний",sz3:"Большой",sz4:"SUV · минивэн",
@@ -132,9 +136,9 @@ me:"Контакты",name:"Имя",phone:"Телефон",memo:"Пожелан�
 saved:"Сохранённое",req:"Заполните обязательные поля",okT:"Заявка сохранена",okP:"Отправьте SMS кнопкой ниже — менеджер подтвердит время и цену.",sms:"Отправить SMS",call:"Позвонить",
 none:"Записей пока нет",s_req:"Принята",s_cx:"Запрос отмены",cancel:"Отменить",again:"Повторить",
 lang:"Язык",contact:"Служба поддержки",myCars:"Мои авто",myAddr:"Мои адреса",del:"Удалить",web:"Сайт",area:"Районы",areaV:"Пусан · Кимхэ · Янсан · Ульсан · Чханвон",
-notice:"Уведомления",noticeV:"О подтверждении записи и окончании мойки сообщаем по SMS.",install:"Добавить на главный экран",
+notice:"Уведомления",noticeV:"О подтверждении записи, начале и окончании мойки сообщаем уведомлением в приложении (колокольчик вверху).",install:"Добавить на главный экран",
 q1:"Подписка",q2:"Разовая",q3:"Салон",q4:"Компаниям",cities:["Пусан","Кимхэ","Янсан","Ульсан","Чханвон"],cxMsg:"Запрос на отмену записи"},
-en:{prices:"Prices",accT:"Account",accP:"Sign in to keep your bookings, cars and addresses on every device. You can also book without signing in.",google:"Sign in with Google",logout:"Sign out",apkNote:"Google sign-in is not yet available in the APK. Sign in at hicarwash.github.io/app.",loginErr:"Sign-in failed. Please try again.",extrasT:"Extra services",estT:"Estimated price",cBase:"Wash",cTrip:"Travel fee",cDisc:"Subscription discount",perWash:"Per wash",perMonth:"Per month",timesU:"×",estNote:"Final price is confirmed after inspecting the car.",consult:"We quote this service after a consultation.",won:"₩",st_new:"Received",st_confirmed:"Confirmed",st_progress:"Washing now",st_done:"Done",st_cancel_req:"Cancel requested",st_cancelled:"Cancelled",sched:"Confirmed time",priceL:"Price",adminNote:"Note",sending:"Sending…",netErr:"Could not reach the server. Please send by SMS.",previewErr:"This is a preview — bookings are not sent from here. Please book on the live site:",pendingP:"Slow connection. Your booking is saved and will be sent automatically once online. Keep the app open.",okT2:"Booking received",okP2:"Our team will confirm time and price. Track live status in Bookings.",upd:"Your booking status changed",home:"Home",book:"Book",list:"Bookings",my:"My",heroT:"A clean car, right where it's parked",heroP:"Mobile wash in Busan · Gimhae · Yangsan · Ulsan · Changwon",bookNow:"Book a wash",
+en:{prices:"Prices",notiT:"Notifications",notiNone:"No notifications yet",notiAllow:"Allow notifications",notiAllowP:"Allow phone notifications to hear instantly when your booking is confirmed and done.",accT:"Account",accP:"Sign in to keep your bookings, cars and addresses on every device. You can also book without signing in.",google:"Sign in with Google",logout:"Sign out",apkNote:"Google sign-in is not yet available in the APK. Sign in at hicarwash.github.io/app.",loginErr:"Sign-in failed. Please try again.",extrasT:"Extra services",estT:"Estimated price",cBase:"Wash",cTrip:"Travel fee",cDisc:"Subscription discount",perWash:"Per wash",perMonth:"Per month",timesU:"×",estNote:"Final price is confirmed after inspecting the car.",consult:"We quote this service after a consultation.",won:"₩",st_new:"Received",st_confirmed:"Confirmed",st_progress:"Washing now",st_done:"Done",st_cancel_req:"Cancel requested",st_cancelled:"Cancelled",sched:"Confirmed time",priceL:"Price",adminNote:"Note",sending:"Sending…",netErr:"Could not reach the server. Please send by SMS.",previewErr:"This is a preview — bookings are not sent from here. Please book on the live site:",pendingP:"Slow connection. Your booking is saved and will be sent automatically once online. Keep the app open.",okT2:"Booking received",okP2:"Our team will confirm time and price. Track live status in Bookings.",upd:"Your booking status changed",home:"Home",book:"Book",list:"Bookings",my:"My",heroT:"A clean car, right where it's parked",heroP:"Mobile wash in Busan · Gimhae · Yangsan · Ulsan · Changwon",bookNow:"Book a wash",
 svc:"Service",sub:"Subscription wash",subD:"Regular visits on your schedule",one:"One-day mobile wash",oneD:"One visit, exterior + interior",pre:"Interior · polish & coating",preD:"Interior cleaning, polish, coating",biz:"Corporate & partners",bizD:"Fleets, apartment partnerships",
 freq:"Frequency",w1:"Once a week",w2:"Twice a week",w3:"3 times a week",m2:"Twice a month",interior:"Add interior cleaning",
 car:"Your car",model:"Model (e.g. Sonata, Grandeur)",plate:"Plate number",size:"Size",sz1:"Compact",sz2:"Mid-size",sz3:"Full-size",sz4:"SUV · van",
@@ -144,7 +148,7 @@ me:"Contact",name:"Name",phone:"Mobile number",memo:"Requests",send:"Send bookin
 saved:"Saved",req:"Please fill in the required fields",okT:"Booking request saved",okP:"Send it by SMS below and our team will confirm time and price.",sms:"Send SMS",call:"Call",
 none:"No bookings yet",s_req:"Received",s_cx:"Cancel requested",cancel:"Cancel",again:"Book again",
 lang:"Language",contact:"Customer center",myCars:"My cars",myAddr:"My addresses",del:"Delete",web:"Website",area:"Service area",areaV:"Busan · Gimhae · Yangsan · Ulsan · Changwon",
-notice:"Notifications",noticeV:"We confirm bookings and finished washes by SMS.",install:"Add to home screen",
+notice:"Notifications",noticeV:"We notify you in the app (bell at the top) when your booking is confirmed, started and finished.",install:"Add to home screen",
 q1:"Subscription",q2:"One-day",q3:"Interior",q4:"Business",cities:["Busan","Gimhae","Yangsan","Ulsan","Changwon"],cxMsg:"Booking cancel request"}};
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem('hicar_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('hicar_'+k,JSON.stringify(v))}catch(e){}}};
 let lang=ls.get('lang2',null)||(()=>{try{return localStorage.getItem('hicar_lang')}catch(e){return null}})()||'ko';if(!L[lang])lang='ko';
@@ -239,6 +243,7 @@ function book(){
    catch(err){console.warn(err);b.cloudErr=true}}
   all[0]=b;ls.set('bookings',all);
   last=b;location.hash='done';
+  try{if(b.cloud&&window.Notification&&Notification.permission==='default'&&!window.Capacitor)Notification.requestPermission().catch(()=>{})}catch(e){}
  });
 }
 function text(b){return `[Hi car wash ${T('book')}]
@@ -281,7 +286,18 @@ function my(){
  const ib=document.getElementById('ins');if(ib)ib.onclick=async()=>{inst.prompt();await inst.userChoice;inst=null;my()};
 }
 let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e});
-const R={home,book,list,my,done};
+const tms=b=>{const x=b.updatedAt||b.createdAt;return !x?0:x.toMillis?x.toMillis():x.toDate?+x.toDate():x.seconds?x.seconds*1000:0};
+function notiItems(){return (cloud||[]).filter(b=>b.status&&b.status!=='new').sort((a,b)=>tms(b)-tms(a))}
+function badge(){const seen=ls.get('seen',0);const n=notiItems().filter(b=>tms(b)>seen).length;const e=document.getElementById('bdg');if(!e)return;e.hidden=!n;e.textContent=n>9?'9+':n}
+function noti(){
+ const seen=ls.get('seen',0),it=notiItems();
+ const perm=window.Notification&&Notification.permission==='default'&&!window.Capacitor;
+ view.innerHTML=`${perm?`<div class="pane"><p class="note" style="margin:0 0 10px;font-size:14px">${T('notiAllowP')}</p><button class="b p" id="np">${T('notiAllow')}</button></div>`:''}<div class="pane"><h3>${T('notiT')}</h3>${it.length?it.map(b=>`<div class="nt ${tms(b)>seen?'new':''}"><b>${T('st_'+b.status)}</b> · ${esc(svcName(b))}<br><small>${esc(b.date)} · ${T(b.time)} · ${esc(b.model)}</small>${b.schedule?`<div class="info"><b>${T('sched')}:</b> ${esc(b.schedule)}</div>`:''}${b.price?`<div class="info"><b>${T('priceL')}:</b> ${esc(b.price)}</div>`:''}${b.adminNote?`<div class="info"><b>${T('adminNote')}:</b> ${esc(b.adminNote)}</div>`:''}<small>${tms(b)?new Date(tms(b)).toLocaleString():''}</small></div>`).join(''):`<p class="empty">${T('notiNone')}</p>`}</div>`;
+ const np=document.getElementById('np');if(np)np.onclick=async()=>{try{await Notification.requestPermission()}catch(e){}noti()};
+ ls.set('seen',Date.now());badge();
+}
+async function sysNotify(m){try{if(!window.Notification||Notification.permission!=='granted')return;const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r&&r.showNotification)await r.showNotification('Hi car wash',{body:m,icon:'icon-192.png',badge:'icon-192.png',tag:'hicar',renotify:true,data:{url:'./#noti'}});else new Notification('Hi car wash',{body:m,icon:'icon-192.png'})}catch(e){}}
+const R={home,book,list,my,done,noti};
 function route(){const h=location.hash.slice(1)||'home';const r=R[h]?h:'home';R[r]();tabs(r==='done'?'book':r);document.querySelectorAll('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));document.documentElement.lang=lang;scrollTo(0,0)}
 document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>{if(location.hash==='#book'){const f=document.getElementById('bf');if(f)f.dispatchEvent(new Event('input'))}lang=b.dataset.l;ls.set('lang2',lang);try{localStorage.setItem('hicar_lang',lang)}catch(e){}route()});
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',4000)}
@@ -293,8 +309,8 @@ if(!OFFICIAL){const d=document.createElement('a');d.href='https://hicarwash.gith
 if(HB.on){
  let unw=null,lastUid=null;
  const startWatch=()=>{if(unw){try{unw()}catch(e){}unw=null}cloud=null;HB.watchMine(arr=>{
-  arr.forEach(b=>{const p=prevSt[b.id];if(p&&p!==b.status){const m=T('upd')+': '+T('st_'+b.status);toast(m);try{if(window.Notification&&Notification.permission==='granted')new Notification('Hi car wash',{body:m,icon:'icon-192.png'})}catch(e){}}prevSt[b.id]=b.status});
-  cloud=arr;if(location.hash==='#list')list();
+  arr.forEach(b=>{const p=prevSt[b.id];if(p&&p!==b.status){const m=T('upd')+': '+T('st_'+b.status);toast(m);sysNotify(m)}prevSt[b.id]=b.status});
+  cloud=arr;if(location.hash==='#list')list();if(location.hash==='#noti')noti();badge();
  },err=>console.warn(err)).then(u=>{unw=u}).catch(err=>console.warn(err))};
  startWatch();
  HB.onUser(async u=>{USER=u;if(!u)return;if(u.uid!==lastUid){if(lastUid)startWatch();lastUid=u.uid}
@@ -302,7 +318,6 @@ if(HB.on){
    const cars=mg(pr.cars,ls.get('cars',[]),c=>c.model+'|'+c.plate),addrs=mg(pr.addrs,ls.get('addrs',[]),a=>a.city+'|'+a.detail);ls.set('cars',cars);ls.set('addrs',addrs);
    const me=ls.get('me',{});const nm=me.name||pr.name||u.displayName||'',ph=me.phone||pr.phone||'';ls.set('me',{name:nm,phone:ph});pushProfile()}catch(e){console.warn(e)}}
   if(['#my',''].includes(location.hash)||location.hash==='#home')route()});
- try{if(window.Notification&&Notification.permission==='default'&&!window.Capacitor)addEventListener('click',()=>Notification.requestPermission().catch(()=>{}),{once:true})}catch(e){}
 }
 const PN=window.Capacitor?.Plugins?.PushNotifications;
 if(window.HICAR_PUSH&&PN){(async()=>{try{
